@@ -28,7 +28,7 @@ Additional symbol fonts and custom UI and code font roles are the first improvem
 
 ## Install
 
-1. Download a signed APK from this fork's [GitHub Releases](https://github.com/eugene-reim/opencode-android/releases) or choose the [first experimental release](https://github.com/eugene-reim/opencode-android/releases/tag/fork-build-1008). Builds require Android 13 or later.
+1. Download a signed APK from this fork's [GitHub Releases](https://github.com/eugene-reim/opencode-mobile-extended/releases) or choose the [first experimental release](https://github.com/eugene-reim/opencode-mobile-extended/releases/tag/fork-build-1008). Builds require Android 13 or later.
 2. Open the APK and install it. The fork can coexist with the official client because it uses a separate application ID.
 3. Launch the client and pair it with your OpenCode server using `opencode pair --remote`.
 4. Enable and configure optional experimental features as needed.
@@ -61,7 +61,7 @@ scripts/check.sh
 
 The Gradle release output is unsigned. Public builds are signed and distributed separately after review.
 
-Issues affecting the original client belong in the [upstream issue tracker](https://github.com/anomalyco/opencode-mobile/issues). Report OCX-specific bugs and proposals in the [fork issue tracker](https://github.com/eugene-reim/opencode-android/issues). See the [roadmap](docs/roadmap.md) and [milestones](https://github.com/eugene-reim/opencode-android/milestones) for planned work.
+Issues affecting the original client belong in the [upstream issue tracker](https://github.com/anomalyco/opencode-mobile/issues). Report OCX-specific bugs and proposals in the [fork issue tracker](https://github.com/eugene-reim/opencode-mobile-extended/issues). See the [roadmap](docs/roadmap.md) and [milestones](https://github.com/eugene-reim/opencode-mobile-extended/milestones) for planned work.
 
 ## License and attribution
 

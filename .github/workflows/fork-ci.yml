@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   check:
-    if: github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release'
+    if: github.repository == 'eugene-reim/opencode-mobile-extended' && github.ref == 'refs/heads/release'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

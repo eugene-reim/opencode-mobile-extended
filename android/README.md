@@ -4,7 +4,7 @@ OpenCode Extended (OCX) is the Android client in this fork of [OpenCode Mobile](
 
 ## Install
 
-Download a signed APK from this fork's [GitHub Releases](https://github.com/eugene-reim/opencode-android/releases). Builds require Android 13 or later. The fork installs separately from the official OpenCode client and from earlier OCX package IDs; see the [root README](../README.md) for the migration note. Pair with `opencode pair --remote` or **Enter a Server Manually**.
+Download a signed APK from this fork's [GitHub Releases](https://github.com/eugene-reim/opencode-mobile-extended/releases). Builds require Android 13 or later. The fork installs separately from the official OpenCode client and from earlier OCX package IDs; see the [root README](../README.md) for the migration note. Pair with `opencode pair --remote` or **Enter a Server Manually**.
 
 Feature guides:
 

@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   check:
-    if: github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release'
+    if: github.repository == 'eugene-reim/opencode-mobile-extended' && github.ref == 'refs/heads/release'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     outputs:
@@ -115,7 +115,7 @@ jobs:
 
   sign:
     needs: check
-    if: github.event_name == 'workflow_dispatch' && inputs.release_version != '' && github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release'
+    if: github.event_name == 'workflow_dispatch' && inputs.release_version != '' && github.repository == 'eugene-reim/opencode-mobile-extended' && github.ref == 'refs/heads/release'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: release
@@ -187,7 +187,7 @@ jobs:
 
   draft-release:
     needs: [check, sign]
-    if: github.event_name == 'workflow_dispatch' && inputs.release_version != '' && github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release'
+    if: github.event_name == 'workflow_dispatch' && inputs.release_version != '' && github.repository == 'eugene-reim/opencode-mobile-extended' && github.ref == 'refs/heads/release'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

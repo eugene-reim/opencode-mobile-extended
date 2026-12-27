@@ -49,10 +49,11 @@ If publishing a mirror is required, make the protection enforceable before the p
   with the repository default branch; if the default branch is the `dev` mirror, that check
   compares against upstream workflows. Keep `release` as the default branch or adjust the
   workflow check before a cloud release.
-- Fork workflow guards and URLs hard-code the repository `eugene-reim/opencode-android`
-  (`if: github.repository == 'eugene-reim/opencode-android'` in `fork-ci.yml` and
-  `fork-build.yml`). Renaming the GitHub repository requires coordinated updates to those
-  guards and URLs; otherwise the fork workflows skip.
+- Fork workflow guards and documentation URLs reference the repository
+  `eugene-reim/opencode-mobile-extended` (`if: github.repository ==
+  'eugene-reim/opencode-mobile-extended'` in `fork-ci.yml` and `fork-build.yml`). The fork
+  was renamed from `eugene-reim/opencode-android`; if the repository is renamed again,
+  update those guards and URLs together, otherwise the fork workflows skip.
 
 For each upstream update:
 
