@@ -1,6 +1,6 @@
 # Custom UI and code fonts: design
 
-Status: implemented as an experimental feature on `feat/custom-fonts` and integrated into the release branch; publication is pending. Tracking: [OCX #5](https://github.com/eugene-reim/opencode-mobile-extended/issues/5).
+Status: implemented as an experimental feature on `feat/custom-fonts` and integrated into `main`; publication is pending. Tracking: [OCX #5](https://github.com/eugene-reim/opencode-mobile-extended/issues/5).
 Reviewed against the old fork release b71b4f45 (2026-12-06). Source paths below are relative to `android/`. Related upstream request:
 [font customisation #102](https://github.com/anomalyco/opencode-mobile/issues/102).
 The upstream request mentions UI fonts, code fonts and importing TTF files. Do not

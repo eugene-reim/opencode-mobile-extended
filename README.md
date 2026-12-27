@@ -49,7 +49,7 @@ This is an experimental project, not a promise of a fixed release schedule, supp
 
 ## Development
 
-The repository separates the upstream mirror (`dev`), feature branches (`feat/*`), and the integrated distribution branch (`release`). See [maintenance and release policy](docs/fork-maintenance.md), the [roadmap](docs/roadmap.md), [Android agent rules](android/AGENTS.md) and root [agent rules](AGENTS.md).
+The repository separates the upstream mirror (`upstream-dev`), feature branches (`feat/*`), the default integration branch (`main`) and the release snapshot branch (`release`). See [maintenance and release policy](docs/fork-maintenance.md), the [roadmap](docs/roadmap.md), [Android agent rules](android/AGENTS.md) and root [agent rules](AGENTS.md).
 
 Build from `android/` with JDK 17 and the required Android SDK:
 

@@ -23,7 +23,7 @@ OCX is a maintained downstream patch set of [OpenCode Mobile](https://github.com
 [Upstream issue #102](https://github.com/anomalyco/opencode-mobile/issues/102)
 
 Discovery and native prototyping are complete. The custom UI and code font roles are
-implemented on `feat/custom-fonts` and integrated into the release branch; verification and
+implemented on `feat/custom-fonts` and integrated into `main`; verification and
 a reviewed signed release remain in progress.
 The release version is a target, not a date or publication commitment.
 

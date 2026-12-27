@@ -9,28 +9,31 @@ retire the redundant patch.
 
 ## Branches
 
-| Branch | Purpose |
+| Branch or tag | Purpose |
 | --- | --- |
-| `dev` | Unmodified mirror of upstream/dev; fast-forward only |
+| `main` | Default integration branch with the latest code: upstream sync, reviewed features and the OCX distribution identity, fork docs and fork-specific CI; regular feature merges and upstream sync land here |
+| `release` | Previous release code snapshot; at release time sync from `main` into `release` |
+| `upstream-dev` | Fast-forward mirror of `anomalyco/opencode-mobile/dev`; local branch tracks `upstream/dev`, so syncing does not require the local name `dev` |
 | `feat/*` | Individual feature implementations, tests, translations and parity docs under `android/`; no distribution branding or release configuration |
 | `feat/custom-fonts` | Additional symbol fonts and custom UI and code font roles, the first feature branch |
-| `fix/*` | Focused fixes as needed, targeting the relevant feature or distribution branch |
-| `release` | Integrates reviewed features; owns the unofficial Android app identity, fork docs and fork-specific CI |
+| `fix/*` | Focused fixes as needed, targeting the relevant feature or `main` |
+| `archive/old-repo/*` tags | Preserved pre-migration branches; keep as historical references |
 
 The upstream remote (`anomalyco/opencode-mobile`) is read-only by convention. Never push to it.
-Keep published history intact; integrate new upstream commits into active feature branches with
-reviewed merges, then integrate them into the release branch and resolve any
-cross-feature conflicts there. Keep independent features free of unrelated
-downstream branding or changes. Before publishing anything, verify the upstream
-base and review the resulting diff. Do not sync
-`dev` while inherited upstream workflows could run in the fork.
+Keep published history intact; fast-forward `upstream-dev` from `upstream/dev`, integrate new
+upstream commits into `main` and active feature branches with reviewed merges, and resolve any
+cross-feature conflicts there. Keep independent features free of unrelated downstream branding or
+changes. Before publishing anything, verify the upstream base and review the resulting diff. Sync
+`main` into `release` only when preparing a new release. Do not push `upstream-dev` while inherited
+upstream workflows could run in the fork.
 
 ### Mirror safety in the fork
 
-The `dev` mirror carries upstream workflow files (`.github/workflows/ci.yml`, the Android and
-iOS release and deploy workflows, and PR automation). Pushing `dev` to the fork can trigger
-those workflows. Keep the upstream `dev` mirror local-only and never push it to the fork with
-GitHub Actions enabled.
+The `upstream-dev` mirror carries upstream workflow files (`.github/workflows/ci.yml`, the Android and
+iOS release and deploy workflows, and PR automation). Pushing `upstream-dev` to the fork can trigger
+those workflows. Keep `upstream-dev` local-only and never push it to the fork with GitHub Actions
+enabled. It tracks `upstream/dev` through its configured upstream tracking branch, so syncing does
+not require a local branch named `dev`.
 
 If publishing a mirror is required, make the protection enforceable before the push:
 
@@ -39,16 +42,19 @@ If publishing a mirror is required, make the protection enforceable before the p
   `.github/workflows` files.
 - Confirm in Settings > Rules > Rulesets and Settings > Branches that no branch rule or
   ruleset runs, requires or depends on upstream workflows.
-- Never push the upstream `dev` mirror to a fork repository with Actions enabled and upstream
+- Never push the `upstream-dev` mirror to a fork repository with Actions enabled and upstream
   workflow files present.
+
+These GitHub Actions, default branch and ruleset checks remain maintainer actions.
 
 ### Fork repository settings
 
-- The fork GitHub default branch must be `release`, not the `dev` mirror (Settings > General >
-  Default branch). The fork release workflow's draft step compares the built workflow files
-  with the repository default branch; if the default branch is the `dev` mirror, that check
-  compares against upstream workflows. Keep `release` as the default branch or adjust the
-  workflow check before a cloud release.
+- The fork GitHub default branch must be `main`, not the `upstream-dev` mirror or the `release`
+  snapshot (Settings > General > Default branch). The fork release workflow's draft step compares
+  the built workflow files with the repository default branch; because it runs from the `release`
+  snapshot synced from `main`, that check expects the workflow files on `main` to match the built
+  ones. If the default branch is the `upstream-dev` mirror, that check compares against upstream
+  workflows. Keep `main` as the default branch or adjust the workflow check before a cloud release.
 - Fork workflow guards and documentation URLs reference the repository
   `eugene-reim/opencode-mobile-extended` (`if: github.repository ==
   'eugene-reim/opencode-mobile-extended'` in `fork-ci.yml` and `fork-build.yml`). The fork
@@ -57,31 +63,32 @@ If publishing a mirror is required, make the protection enforceable before the p
 
 For each upstream update:
 
-1. Fetch upstream/dev and review changes affecting downstream features, dependencies,
+1. Fetch `upstream/dev` and review changes affecting downstream features, dependencies,
    security and server API.
-2. Update the mirror and integrate upstream into the relevant active feature branches.
+2. Fast-forward `upstream-dev` to the fetched upstream commit and integrate upstream into
+   the relevant active feature branches.
 3. Resolve feature-level conflicts; keep upstream behavior wherever possible.
 4. Run relevant feature tests and review each patch.
-5. Integrate the reviewed changes into the release branch. Review interactions between
-   features and upstream workflow changes: remove or rewrite inherited workflows that would
-   run Anomaly's Android Play publishing, iOS releases, relay deploys or PR-closing automation
-   in the fork.
-6. Run the full repository check, release build and applicable feature/device tests.
-   Verify install/update, pairing and affected user flows. Publish only a reviewed build.
+5. Integrate the reviewed changes into `main`. Review interactions between features and upstream
+   workflow changes: remove or rewrite inherited workflows that would run Anomaly's Android Play
+   publishing, iOS releases, relay deploys or PR-closing automation in the fork.
+6. When preparing a release, sync `main` into `release` and run the full repository check, release
+   build and applicable feature/device tests. Verify install/update, pairing and affected user
+   flows. Publish only a reviewed build.
 
 Upstream currently directs external contributors to issues rather than pull
 requests. Discuss each improvement in the relevant upstream issue and offer
-the clean feature diff and test results for the `android/` project, not the distribution
-branch. Additional symbol fonts and custom font roles relate to upstream
+the clean feature diff and test results for the `android/` project, not this fork's
+branches. Additional symbol fonts and custom font roles relate to upstream
 [font customisation issue #102](https://github.com/anomalyco/opencode-mobile/issues/102).
 
 ## Build and verification
 
 Follow the upstream `android/AGENTS.md` rules for application code. Two fork-specific
-workflows run on the distribution branch:
+workflows cover integration and release:
 
 - **OCX CI** (`.github/workflows/fork-ci.yml`) runs the complete debug checks under
-  `android/` on relevant pushes or manual dispatch. Documentation-only pushes do not trigger
+  `android/` on pushes to `main` or manual dispatch. Documentation-only pushes do not trigger
   it. Superseded CI runs are canceled automatically. No release APK is built or signed.
 - **OCX release** (`.github/workflows/fork-build.yml`) is manual-only and runs the same
   complete debug checks under `android/`, then assembles and lints an unsigned Release APK. A
@@ -111,8 +118,9 @@ fork's native instrumentation suite was not carried into this monorepo port.
 
 ## Cloud release workflow
 
-Open Actions > OCX release > Run workflow on the release branch. Enter a version
-name (for example 0.1.0-ocx.1). For checks only, dispatch OCX CI. Approve the signing
+Sync `main` into `release`, then open Actions > OCX release > Run workflow on the
+release branch. Enter a version name (for example 0.1.0-ocx.1). For checks only,
+dispatch OCX CI on `main`. Approve the signing
 deployment after inspecting the source revision and build result. The workflow
 uses versionCode 1000 + the release workflow run number. Keep the existing
 workflow filename (`fork-build.yml`) and do not reset this counter or

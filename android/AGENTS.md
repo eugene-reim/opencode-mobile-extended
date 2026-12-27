@@ -3,8 +3,8 @@
 <!-- tallow -->
 
 The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive).
-This distribution branch belongs to OpenCode Extended (OCX), an unofficial maintained OpenCode Android fork. The upstream Android project lives in `android/` of github.com/anomalyco/opencode-mobile.
-Keep feature changes on dedicated `feat/*` branches, distribution changes on `release`, and `dev` as a clean upstream mirror. See [fork maintenance](../docs/fork-maintenance.md).
+This fork belongs to OpenCode Extended (OCX), an unofficial maintained OpenCode Android fork. The upstream Android project lives in `android/` of github.com/anomalyco/opencode-mobile.
+Keep feature changes on dedicated `feat/*` branches, integrate reviewed changes on `main`, sync `release` from `main` for releases, and keep `upstream-dev` as a clean upstream mirror. See [fork maintenance](../docs/fork-maintenance.md).
 Custom font roles and Nerd Fonts support are the first features, not the project's overall scope.
 Track downstream work in GitHub Issues and the maintainer's GitHub Project; see [roadmap and project workflow](../docs/roadmap.md).
 Add new issues to the existing project and keep its Status current. Do not invent dates or create duplicate cards.

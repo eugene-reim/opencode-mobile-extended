@@ -2,7 +2,7 @@ name: OCX CI
 
 on:
   push:
-    branches: [release]
+    branches: [main]
     paths-ignore:
       - 'README.md'
       - 'AGENTS.md'
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   check:
-    if: github.repository == 'eugene-reim/opencode-mobile-extended' && github.ref == 'refs/heads/release'
+    if: github.repository == 'eugene-reim/opencode-mobile-extended' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -44,8 +44,8 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
-          # Only the trusted release branch can write the build cache.
-          cache-read-only: ${{ github.ref != 'refs/heads/release' }}
+          # Only the trusted default branch can write the build cache.
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
