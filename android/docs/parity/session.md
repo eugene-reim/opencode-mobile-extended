@@ -186,6 +186,4 @@ call `skipReceivedActions()`/`settle()` before moving a clock or opening a gate 
 
 ### Android-only custom interface font (experimental)
 
-Session title and composer styles resolve the window interface font. The
-Robolectric composer identity test uses simulated Reduce Motion to isolate
-navigation identity from continuous activity animation.
+Session title and composer styles resolve the window interface font.

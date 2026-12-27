@@ -103,7 +103,8 @@ The app root observes the experimental symbol-font preference and selected file.
 reducer effect resolves the validated private font and supplies the renderer to content without
 changing theme typography. A disabled experiment or failed load supplies no renderer.
 
-Process startup also prunes orphaned symbol-font files only after the saved selection is confirmed.
+Process startup also prunes orphaned symbol, code and interface font files; active files are kept
+only once the saved selection is confirmed.
 
 ### Android-only custom interface font (experimental)
 
