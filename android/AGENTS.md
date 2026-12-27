@@ -3,12 +3,15 @@
 <!-- tallow -->
 
 The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive).
-Lives in `android/` of github.com/anomalyco/opencode-mobile. Work goes on a feature branch → squash-merged PR
-into `dev`, the default branch.
-CI (`.github/workflows/ci.yml` at the repo root) runs `scripts/check.sh` on every PR and push to `dev` that changes `android/`; such a push to
-`dev` also publishes the debug APK as the `android/dev-latest` pre-release.
-`.github/workflows/android-release.yml` releases `dev` to Google Play at noon and 6 p.m. Central; run it
-by hand to release sooner (`gh workflow run android-release.yml --ref dev -f bump=patch`).
+This distribution branch belongs to OpenCode Extended (OCX), an unofficial maintained OpenCode Android fork. The upstream Android project lives in `android/` of github.com/anomalyco/opencode-mobile.
+Keep feature changes on dedicated `feat/*` branches, distribution changes on `release`, and `dev` as a clean upstream mirror. See [fork maintenance](../docs/fork-maintenance.md).
+Custom font roles and Nerd Fonts support are the first features, not the project's overall scope.
+Track downstream work in GitHub Issues and the maintainer's GitHub Project; see [roadmap and project workflow](../docs/roadmap.md).
+Add new issues to the existing project and keep its Status current. Do not invent dates or create duplicate cards.
+Link coherent changes and verification evidence to their issues; do not close unverified work.
+Use OCX CI (`.github/workflows/fork-ci.yml`) for normal checks and OCX release (`.github/workflows/fork-build.yml`) for distribution; never run upstream's Play release automation.
+Cloud signing requires an explicit dispatch and environment approval; a separate job prepares a draft release. Publication requires manual review.
+All application architecture and design rules below remain upstream rules.
 
 ## The iOS app is a reference
 

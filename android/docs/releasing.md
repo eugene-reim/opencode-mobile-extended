@@ -1,6 +1,8 @@
 # Releasing
 
-Releases ship `dev` to Google Play. `.github/workflows/android-release.yml` and `.github/release/android/` are
+This page describes the upstream Anomaly release process at [anomalyco/opencode-mobile](https://github.com/anomalyco/opencode-mobile). The OCX fork removes those release workflows and uses its own Android release process; see [fork maintenance](../../docs/fork-maintenance.md).
+
+Upstream releases ship `dev` to Google Play. `.github/workflows/android-release.yml` and `.github/release/android/` are
 the release boundary: changes there need Dax's review (`.github/CODEOWNERS` and a ruleset).
 
 ## Branches
