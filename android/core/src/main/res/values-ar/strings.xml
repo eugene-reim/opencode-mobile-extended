@@ -74,4 +74,7 @@
     <string name="core_this_device_name_tablet">الجهاز اللوحي</string>
     <string name="core_this_device_casual_name_phone">الهاتف</string>
     <string name="core_this_device_casual_name_tablet">الجهاز اللوحي</string>
+    <string name="core_experiment_symbol_fonts_title">خطوط الرموز الإضافية</string>
+    <string name="core_experiment_code_fonts_title">خط الكود المخصص</string>
+    <string name="core_experiment_interface_fonts_title">خط الواجهة المخصص</string>
 </resources>

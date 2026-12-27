@@ -70,4 +70,7 @@
     <string name="core_this_device_name_tablet">ٹیبلٹ</string>
     <string name="core_this_device_casual_name_phone">فون</string>
     <string name="core_this_device_casual_name_tablet">ٹیبلٹ</string>
+    <string name="core_experiment_symbol_fonts_title">اضافی سمبل فونٹس</string>
+    <string name="core_experiment_code_fonts_title">مخصوص کوڈ فونٹ</string>
+    <string name="core_experiment_interface_fonts_title">مخصوص انٹرفیس فونٹ</string>
 </resources>
