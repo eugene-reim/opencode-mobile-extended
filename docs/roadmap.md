@@ -2,46 +2,45 @@
 
 OCX is a maintained downstream patch set of [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile), focused on the Android app under `android/`. The [issue tracker](https://github.com/eugene-reim/opencode-mobile-extended/issues) is the source of truth for individual tasks and their status. The roadmap has no fixed release dates.
 
-## Delivered: first public experimental release
+## Delivered: 0.2.0 Custom Fonts
 
-[0.1.0-ocx.2 (build 1008)](https://github.com/eugene-reim/opencode-mobile-extended/releases/tag/fork-build-1008) introduced additional symbol fonts, separate application identity, OCX branding and reviewed signed distribution.
+[0.2.0-ocx.1 (build 1009)](https://github.com/eugene-reim/opencode-mobile-extended/releases/tag/fork-build-1009) was released as a prerelease on 2026-12-27. It is based on `anomalyco/opencode-mobile` `dev` at `d69d73fec` and built from source commit `390f9b816c660c136af520ba00fb41fd3153971c`. This release uses the separate applicationId `io.github.eugenereim.ocx`; earlier OCX builds used `io.github.eugenereim.opencode` and do not update in place.
 
-## Current: 0.1.x stabilization
+Delivered scope:
 
-[Milestone](https://github.com/eugene-reim/opencode-mobile-extended/milestone/1)
+- Independent custom interface font, code font and additional symbol font roles.
+- Unified Settings > Appearance > Fonts screen.
+- TTF and OTF import via the system file picker.
+- Preview, save, cancel, reset and recovery controls.
+- Localization across 62 locales.
+- Integrated QA, signed release and device validation.
 
-- [#1](https://github.com/eugene-reim/opencode-mobile-extended/issues/1): Verify imported font persistence during the next reviewed app update.
-- [#2](https://github.com/eugene-reim/opencode-mobile-extended/issues/2): Expand Android compatibility and symbol font validation.
-- [#3](https://github.com/eugene-reim/opencode-mobile-extended/issues/3): Evaluate CI efficiency without weakening release checks.
-- [#4](https://github.com/eugene-reim/opencode-mobile-extended/issues/4): Review and integrate upstream changes.
-
-## Planned functional release: 0.2.0 Custom Fonts
+Issues #8, #9, #10, #11 and #12 are Done and closed, along with umbrella issue #5.
 
 [Milestone](https://github.com/eugene-reim/opencode-mobile-extended/milestone/3) |
 [Parent issue #5](https://github.com/eugene-reim/opencode-mobile-extended/issues/5) |
 [Architecture document](../android/docs/features/custom-fonts-design.md) |
 [Upstream issue #102](https://github.com/anomalyco/opencode-mobile/issues/102)
 
-Discovery and native prototyping are complete. The custom UI and code font roles are
-implemented on `feat/custom-fonts` and integrated into `main`; verification and
-a reviewed signed release remain in progress.
-The release version is a target, not a date or publication commitment.
+## Earlier delivered: first public experimental release
 
-- [#8](https://github.com/eugene-reim/opencode-mobile-extended/issues/8): Complete and verify the custom code font role.
-- [#9](https://github.com/eugene-reim/opencode-mobile-extended/issues/9): Implement the independent interface font role.
-- [#10](https://github.com/eugene-reim/opencode-mobile-extended/issues/10): Unify font settings and recovery controls.
-- [#11](https://github.com/eugene-reim/opencode-mobile-extended/issues/11): Run integrated compatibility and performance QA.
-- [#12](https://github.com/eugene-reim/opencode-mobile-extended/issues/12): Prepare a reviewed, signed release candidate.
+[0.1.0-ocx.2 (build 1008)](https://github.com/eugene-reim/opencode-mobile-extended/releases/tag/fork-build-1008) introduced additional symbol fonts, separate application identity, OCX branding and reviewed signed distribution.
 
-Track individual acceptance criteria in the sub-issues. Publication requires
-maintainer approval after QA and signed-update verification.
+## Current: post-0.2.0 follow-up
+
+[Milestone](https://github.com/eugene-reim/opencode-mobile-extended/milestone/1)
+
+Issues #1 and #4 are Done and closed. The remaining validation and follow-up items are:
+
+- [#2](https://github.com/eugene-reim/opencode-mobile-extended/issues/2): Expand Android compatibility and symbol font validation (Ready).
+- [#3](https://github.com/eugene-reim/opencode-mobile-extended/issues/3): Evaluate CI efficiency without weakening release checks (Backlog).
 
 ## Next: discovery
 
 [Milestone](https://github.com/eugene-reim/opencode-mobile-extended/milestone/2)
 
-- [#6](https://github.com/eugene-reim/opencode-mobile-extended/issues/6): Audit scrolling and streaming performance.
-- [#7](https://github.com/eugene-reim/opencode-mobile-extended/issues/7): Audit mobile usability.
+- [#6](https://github.com/eugene-reim/opencode-mobile-extended/issues/6): Audit scrolling and streaming performance (Backlog).
+- [#7](https://github.com/eugene-reim/opencode-mobile-extended/issues/7): Audit mobile usability (Backlog).
 
 Discovery items are proposals, not implementation or release commitments. Promote them to planned work after scope, evidence and acceptance criteria are reviewed.
 
