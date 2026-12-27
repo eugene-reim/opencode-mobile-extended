@@ -17,6 +17,8 @@ Delivered scope:
 
 Issues #8, #9, #10, #11 and #12 are Done and closed, along with umbrella issue #5.
 
+Compatibility validation on API 33 and API 35 isolated AVDs passed full app-level release validation with 0.2.0-ocx.1 build 1009, API 34 covered by physical device validation from #12, and older native fixtures were reused.
+
 [Milestone](https://github.com/eugene-reim/opencode-mobile-extended/milestone/3) |
 [Parent issue #5](https://github.com/eugene-reim/opencode-mobile-extended/issues/5) |
 [Architecture document](../android/docs/features/custom-fonts-design.md) |
@@ -30,9 +32,8 @@ Issues #8, #9, #10, #11 and #12 are Done and closed, along with umbrella issue #
 
 [Milestone](https://github.com/eugene-reim/opencode-mobile-extended/milestone/1)
 
-Issues #1 and #4 are Done and closed. The remaining validation and follow-up items are:
+Issues #1, #2 and #4 are Done and closed. The remaining follow-up item is:
 
-- [#2](https://github.com/eugene-reim/opencode-mobile-extended/issues/2): Expand Android compatibility and symbol font validation (Ready).
 - [#3](https://github.com/eugene-reim/opencode-mobile-extended/issues/3): Evaluate CI efficiency without weakening release checks (Backlog).
 
 ## Next: discovery
