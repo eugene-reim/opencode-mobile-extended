@@ -1,5 +1,7 @@
 # OpenCode for iOS
 
+> Fork note: this iOS documentation is inherited from upstream [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile). The fork maintains the Android app under `android/`; the iOS release workflow and Xcode Cloud instructions below describe upstream and are not active in this fork. See [fork maintenance](../docs/fork-maintenance.md).
+
 <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/5889b3e5-0b15-403d-b901-ba82d2217bf5" />
 
 Native SwiftUI client for OpenCode V2, using the Composable Architecture. The image
@@ -37,10 +39,10 @@ scripts/ensure-project.sh
 
 ## Release through Xcode Cloud
 
-Builds come only from Xcode Cloud. The [iOS release workflow](../.github/workflows/ios-release.yml)
-cuts a GitHub Release from `dev` at noon and 6 p.m. Central when `ios/` has
-changed since the last release. Its `ios/v*` tag starts Xcode Cloud, which
-archives, numbers and uploads the build and distributes it to external
+Builds come only from Xcode Cloud. The upstream iOS release workflow
+(`.github/workflows/ios-release.yml`, removed in this fork) cuts a GitHub Release from `dev`
+at noon and 6 p.m. Central when `ios/` has changed since the last release. Its `ios/v*` tag
+starts Xcode Cloud, which archives, numbers and uploads the build and distributes it to external
 TestFlight. Pushing `dev` alone doesn't start a build.
 
 Never cut a release by hand (no `gh release create`, release scripts or manual

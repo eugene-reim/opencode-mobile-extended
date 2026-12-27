@@ -1,5 +1,7 @@
 # opencode-notify-relay
 
+> Fork note: this relay documentation is inherited from upstream [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile). The relay deploy workflow `.github/workflows/relay-deploy.yml` and its `.github/release/relay/` targets described below belong to upstream and are not active in this fork. See [fork maintenance](../docs/fork-maintenance.md).
+
 A stateless Cloudflare Worker that turns OpenCode "session finished" callbacks
 (sent natively by OpenCode, `packages/core/src/push` in `anomalyco/opencode`) into APNs alerts for
 the iOS app and FCM data messages for the Android app.
@@ -184,9 +186,9 @@ names as above (FCM included).
 The stage follows the branch. A push to `dev` that changes `relay/` deploys the
 dev relay (`notify.dev.opencode.ai`). `production` moves only by
 `git push origin dev:production` and deploys the live relay
-(`opencode-notify-relay.anomalyco.workers.dev`). **Relay deploy**
-(`.github/workflows/relay-deploy.yml`) can also be run by hand on either
-branch. It typechecks, tests and bundles the Worker without credentials,
+(`opencode-notify-relay.anomalyco.workers.dev`). Upstream **Relay deploy**
+(`.github/workflows/relay-deploy.yml`, removed in this fork) can also be run by hand on
+either branch. It typechecks, tests and bundles the Worker without credentials,
 deploys that bundle with the pinned config in
 `.github/release/relay/targets/<stage>/`, then checks registration without
 registering a phone or sending a notification.

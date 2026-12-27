@@ -1,5 +1,7 @@
 # Versioning, TestFlight, and beta feedback
 
+> Fork note: this page is inherited upstream documentation for [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile). The iOS release workflow `.github/workflows/ios-release.yml`, Xcode Cloud and TestFlight process below belong to upstream and are not active in this fork. See [fork maintenance](../../docs/fork-maintenance.md).
+
 The short rules are in AGENTS.md. This is the detail.
 
 ## Versions
@@ -69,8 +71,9 @@ The short rules are in AGENTS.md. This is the detail.
   which archives with App Store Connect distribution and distributes to the `External`
   group with tester notification. Never create a replacement workflow or duplicate
   post-action.
-- `.github/workflows/ios-release.yml` (at the repo root) releases `dev` automatically at noon and
-  6 p.m. Central when `ios/` changed since the last release. That is how `dev` ships.
+- Upstream `.github/workflows/ios-release.yml` (at the repo root, removed in this fork) releases
+  `dev` automatically at noon and 6 p.m. Central when `ios/` changed since the last release.
+  That is how upstream `dev` ships.
 - Never cut a release by hand (Ryan and Kit, November 2026): every release pings external
   testers, and agents cut eight in one day. Only an urgent fix gets one, and only with Kit's explicit OK
   for that release, from a green `dev` commit:

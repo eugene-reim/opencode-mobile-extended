@@ -1,5 +1,7 @@
 # OpenCode iOS: agent rules
 
+> Fork note: this file is inherited from upstream [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile). The iOS shipping workflow described below (`.github/workflows/ios-release.yml`, Xcode Cloud releases and TestFlight steps) belongs to upstream and is not active in this fork. See [fork maintenance](../docs/fork-maintenance.md).
+
 Rules for every change. Area specs live in `docs/`; read the one for the area you touch
 before changing it, and update it in the same commit when behaviour changes. Each
 subsystem folder has its own `AGENTS.md` (what lives there, what to reuse, its traps);
@@ -260,8 +262,9 @@ docs/voice.md; `HapticsAuditTests` pins it.
   (docs/drawer-and-settings.md#whats-new).
   What's New top entries are user-facing features only; developer tooling entries are
   marked developer and shown only in Developer Mode.
-- **How `dev` ships:** pushing `dev` doesn't build. `.github/workflows/ios-release.yml` (repo root)
-  cuts a GitHub Release of `dev` at noon and 6 p.m. Central when `ios/` has new commits; its
+- **How `dev` ships (upstream):** pushing `dev` doesn't build. `.github/workflows/ios-release.yml`
+  (repo root, removed in this fork) cuts a GitHub Release of `dev` at noon and 6 p.m. Central
+  when `ios/` has new commits; its
   `ios/v*` tag starts Xcode Cloud, which builds and sends it to TestFlight. Keep `dev`
   shippable, and tell Kit which scheduled release his change rides.
 - **Never cut a release by hand** (Ryan and Kit, Nov 2026; agents cut eight in one day).
