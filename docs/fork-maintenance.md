@@ -160,6 +160,7 @@ them from fork workflows:
 - `.github/release/android/**` (upstream Play signing, publishing and artifact scripts)
 - `.github/release/relay/**` (upstream relay deployment scripts)
 - `.github/release/notes.sh` (upstream release notes helper)
+- `android/docs/releasing.md` (upstream Play release process documentation)
 - `.github/CODEOWNERS` (upstream review ownership)
 
 Keep them for upstream documentation context unless a repository-wide search confirms that no

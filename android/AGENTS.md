@@ -245,8 +245,8 @@ Add a new library only with a one-line justification here.
 
 ## Commits
 
-- Commit every completed, verified change on a feature branch and open a PR into `dev` (never
-  commit to `dev` directly), one coherent change per commit. The message says what changed,
+- Commit every completed, verified change on a feature branch and open a PR into `main` (never
+  commit to `main` directly), one coherent change per commit. The message says what changed,
   why, and what was verified (commands run, emulator checks); call out removed or replaced
   behaviour.
 - PRs that change visuals should include videos or images of the change.

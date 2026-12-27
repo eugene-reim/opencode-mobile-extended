@@ -120,7 +120,8 @@ semantics. No transformation of the actual text or clipboard content.
 
 Each stage uses a dedicated feature branch based on a current upstream
 mirror plus the existing symbol-font feature where required. Keep branding
-and distribution changes on release, not the feature branch.
+and distribution changes on `main`, not the feature branch (`release` is synced
+from `main` at release time).
 
 ## Acceptance and test gates
 
