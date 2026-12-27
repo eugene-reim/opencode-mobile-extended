@@ -25,6 +25,35 @@ downstream branding or changes. Before publishing anything, verify the upstream
 base and review the resulting diff. Do not sync
 `dev` while inherited upstream workflows could run in the fork.
 
+### Mirror safety in the fork
+
+The `dev` mirror carries upstream workflow files (`.github/workflows/ci.yml`, the Android and
+iOS release and deploy workflows, and PR automation). Pushing `dev` to the fork can trigger
+those workflows. Keep the upstream `dev` mirror local-only and never push it to the fork with
+GitHub Actions enabled.
+
+If publishing a mirror is required, make the protection enforceable before the push:
+
+- Disable GitHub Actions in the fork repository (Settings > Actions > General > Actions
+  permissions > Disable actions), or push only to a mirror repository that has no
+  `.github/workflows` files.
+- Confirm in Settings > Rules > Rulesets and Settings > Branches that no branch rule or
+  ruleset runs, requires or depends on upstream workflows.
+- Never push the upstream `dev` mirror to a fork repository with Actions enabled and upstream
+  workflow files present.
+
+### Fork repository settings
+
+- The fork GitHub default branch must be `release`, not the `dev` mirror (Settings > General >
+  Default branch). The fork release workflow's draft step compares the built workflow files
+  with the repository default branch; if the default branch is the `dev` mirror, that check
+  compares against upstream workflows. Keep `release` as the default branch or adjust the
+  workflow check before a cloud release.
+- Fork workflow guards and URLs hard-code the repository `eugene-reim/opencode-android`
+  (`if: github.repository == 'eugene-reim/opencode-android'` in `fork-ci.yml` and
+  `fork-build.yml`). Renaming the GitHub repository requires coordinated updates to those
+  guards and URLs; otherwise the fork workflows skip.
+
 For each upstream update:
 
 1. Fetch upstream/dev and review changes affecting downstream features, dependencies,
@@ -113,6 +142,20 @@ prerelease manually through GitHub with the exact source commit and unused
 version tag, upload the APK and checksum, and review it before publishing.
 Alternatively dispatch a new release from the current revision and review
 its signing deployment. Never overwrite an existing version or tag.
+
+## Upstream-only inherited files
+
+These files are inherited from upstream and are inert in the fork. Do not run them or call
+them from fork workflows:
+
+- `.github/release/android/**` (upstream Play signing, publishing and artifact scripts)
+- `.github/release/relay/**` (upstream relay deployment scripts)
+- `.github/release/notes.sh` (upstream release notes helper)
+- `.github/CODEOWNERS` (upstream review ownership)
+
+Keep them for upstream documentation context unless a repository-wide search confirms that no
+fork workflow, script or doc needs them; only then consider deleting them. Do not weaken
+signing or workflow guards.
 
 ## Local signing and distribution
 
