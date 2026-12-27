@@ -259,7 +259,7 @@ private fun BlockText(
         isRtl = isRtl,
     )
     val shownInline = checkedFileLinks(inline)
-    val presented = remember(shownInline, options, sessionLinks.targets, style.colors, density, siteIcon, linkRevision) {
+    val presented = remember(shownInline, options, sessionLinks.targets, style.colors, style.codeFamily, style.interfaceFamily, density, siteIcon, linkRevision) {
         MarkdownPresentation.present(shownInline, options, style, sessionLinks.targets, density, listener, siteIcon)
     }
     QuoteSelectionContainer(kind, inReply = selection != null, modifier, presented) {

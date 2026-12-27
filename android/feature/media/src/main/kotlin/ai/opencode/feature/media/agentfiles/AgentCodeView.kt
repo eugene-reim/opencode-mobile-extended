@@ -2,6 +2,8 @@ package ai.opencode.feature.media
 
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.fonts.SymbolText
+import ai.opencode.core.ui.fonts.withCodeFont
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -48,10 +50,10 @@ private val FocusLineBackground = Color(red = 1f, green = 0.8f, blue = 0f, alpha
 private val MaxUnwrappedWidth: Dp = 16_384.dp
 
 /** Subheadline, monospaced. */
-private val NumberedCodeStyle: TextStyle = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
+private val NumberedCodeStyle: TextStyle = OpenCodeTextStyles.default.subheadline.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
 
 /** Footnote 13, monospaced. */
-private val LazyCodeStyle: TextStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
+private val LazyCodeStyle: TextStyle = OpenCodeTextStyles.default.footnote.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
 
 /**
  * Highlighted source with line numbers for small files, or a lazy unnumbered list of lines for
@@ -61,7 +63,7 @@ private val LazyCodeStyle: TextStyle = OpenCodeTextStyles.footnote.copy(fontFami
 @Composable
 fun AgentCodeView(document: AgentTextDocument, wrapsLines: Boolean, modifier: Modifier = Modifier) {
     val numbered = !document.usesLazyTextView
-    val style = if (numbered) NumberedCodeStyle else LazyCodeStyle
+    val style = (if (numbered) NumberedCodeStyle else LazyCodeStyle).withCodeFont()
     val palette = SyntaxHighlighter.Palette.current
     val colors = OpenCodeTheme.colors
     val textStyle = style.copy(color = colors.text)
@@ -127,7 +129,7 @@ fun AgentCodeView(document: AgentTextDocument, wrapsLines: Boolean, modifier: Mo
                                 )
                                 Spacer(Modifier.width(gutterSpacing))
                             }
-                            Text(
+                            SymbolText(
                                 text = document.line(index, palette),
                                 style = textStyle,
                                 softWrap = wrapsLines,

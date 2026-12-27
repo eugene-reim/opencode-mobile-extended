@@ -14,6 +14,7 @@ import android.app.Activity
 import android.app.Application
 import android.os.Bundle
 import android.os.Looper
+import android.provider.Settings
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
@@ -72,7 +73,10 @@ class ComposerIdentityTests {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         val view = ComposeView(activity)
         activity.setContentView(view)
+        val resolver = activity.contentResolver
+        val previousScale = Settings.Global.getString(resolver, Settings.Global.ANIMATOR_DURATION_SCALE)
         try {
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
             view.setContent { OpenCodeAppTheme { SessionView(store = sessionStore) } }
             pump()
             val initialTextID = findTextField(view)?.id
@@ -92,6 +96,7 @@ class ComposerIdentityTests {
         } finally {
             activity.finish()
             scope.cancel()
+            Settings.Global.putString(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, previousScale)
         }
     }
 

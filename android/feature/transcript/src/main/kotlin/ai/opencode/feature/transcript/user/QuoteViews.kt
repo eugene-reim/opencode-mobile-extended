@@ -10,6 +10,7 @@ import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.R
 import ai.opencode.core.ui.drawerPanHorizontalScroller
 import ai.opencode.server.model.OpenCodeQuote
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -88,7 +89,8 @@ fun quoteLine(text: String): String {
     return parts.joinToString(" ")
 }
 
-private val QuoteCardStyle = OpenCodeTextStyles.caption1
+private val QuoteCardStyle
+    @Composable get() = OpenCodeTextStyles.caption1
 private val QuoteCardPadding = 8.dp
 private val QuoteCardStart = 10.dp
 private val QuoteCardGap = 6.dp
@@ -186,7 +188,7 @@ fun QuotePreview(text: String, modifier: Modifier = Modifier, maxLines: Int = In
                 .clip(RoundedCornerShape(1.dp))
                 .background(colors.border),
         )
-        Text(
+        SymbolText(
             text.trim(),
             style = OpenCodeTextStyles.subheadline,
             color = colors.secondaryText,
@@ -207,7 +209,7 @@ private fun QuoteDialog(quote: OpenCodeQuote, onDismiss: () -> Unit) {
             SelectionContainer {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     QuotePreview(quote.text, Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState()))
-                    quote.comment?.let { Text(it, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text) }
+                    quote.comment?.let { SymbolText(it, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text) }
                 }
             }
         },

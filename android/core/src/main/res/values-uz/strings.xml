@@ -70,4 +70,7 @@
     <string name="core_this_device_name_tablet">planshet</string>
     <string name="core_this_device_casual_name_phone">telefon</string>
     <string name="core_this_device_casual_name_tablet">planshet</string>
+    <string name="core_experiment_code_fonts_title">Maxsus kod shrifti</string>
+    <string name="core_experiment_interface_fonts_title">Maxsus interfeys shrifti</string>
+    <string name="core_experiment_symbol_fonts_title">Qo‘shimcha belgilar shriftlari</string>
 </resources>

@@ -7,6 +7,8 @@ import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
+import ai.opencode.core.experiments.ExperimentalFeature
+import ai.opencode.core.experiments.key
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.OpenCodeIcon
@@ -117,6 +119,9 @@ fun AppearanceSettingsView(store: SettingsStore) {
     // Back from the Theme picker puts TalkBack back on the Theme row.
     val returnFocus = rememberSettingsReturnFocus(store, page = SettingsPage.Appearance)
     val modeHeader = stringResource(R.string.settings_appearance_mode_header)
+    val interfaceFontsEnabled by remember { shared(ExperimentalFeature.interfaceFonts.key).flow }.collectAsState()
+    val codeFontsEnabled by remember { shared(ExperimentalFeature.codeFonts.key).flow }.collectAsState()
+    val symbolFontsEnabled by remember { shared(ExperimentalFeature.symbolFonts.key).flow }.collectAsState()
 
     SettingsPageScaffold(title = stringResource(R.string.settings_appearance_title), store = store) {
         settingsSection(key = "mode", header = modeHeader) {
@@ -162,6 +167,18 @@ fun AppearanceSettingsView(store: SettingsStore) {
                         Text(appTheme.title, style = SettingsText.summary, color = OpenCodeTheme.colors.secondaryText, maxLines = 1)
                         SettingsDropdownChevron()
                     }
+                }
+            }
+        }
+        if (interfaceFontsEnabled || codeFontsEnabled || symbolFontsEnabled) {
+            settingsSection(key = "fonts") {
+                SettingsRow(
+                    title = stringResource(R.string.settings_symbol_fonts_title),
+                    symbol = null,
+                    modifier = returnFocus.on(SettingsPage.Fonts),
+                ) {
+                    returnFocus.opened(SettingsPage.Fonts)
+                    store.send(SettingsFeature.Action.PagePushed(SettingsPage.Fonts))
                 }
             }
         }

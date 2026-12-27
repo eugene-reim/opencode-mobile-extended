@@ -71,4 +71,7 @@
     <string name="core_this_device_name_tablet">tablet</string>
     <string name="core_this_device_casual_name_phone">telefono</string>
     <string name="core_this_device_casual_name_tablet">tablet</string>
+    <string name="core_experiment_code_fonts_title">Carattere del codice personalizzato</string>
+    <string name="core_experiment_interface_fonts_title">Carattere dell’interfaccia personalizzato</string>
+    <string name="core_experiment_symbol_fonts_title">Caratteri aggiuntivi per i simboli</string>
 </resources>

@@ -100,6 +100,21 @@ internal class LiveSharedBytes private constructor(private val context: Context)
         }
     }
 
+    // Unlike ordinary asynchronous preference writes, report DataStore's actual commit result.
+    // Called on Dispatchers.IO in a non-cancellable transaction, never on this writer itself.
+    override fun writeCommittedPreference(id: String, data: ByteArray) {
+        io.submit {
+            runBlocking {
+                dataStore.edit { prefs -> prefs[stringPreferencesKey(id)] = data.decodeToString() }
+            }
+        }.get()
+    }
+
+    override fun readCommittedPreference(id: String): ByteArray? =
+        io.submit<ByteArray?> {
+            runBlocking { dataStore.data.first()[stringPreferencesKey(id)]?.encodeToByteArray() }
+        }.get(5, TimeUnit.SECONDS)
+
     override fun flush() {
         val done = java.util.concurrent.CountDownLatch(1)
         io.execute { done.countDown() }

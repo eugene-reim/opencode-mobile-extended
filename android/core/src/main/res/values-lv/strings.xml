@@ -71,4 +71,7 @@
     <string name="core_this_device_name_tablet">planšetdators</string>
     <string name="core_this_device_casual_name_phone">tālrunis</string>
     <string name="core_this_device_casual_name_tablet">planšetdators</string>
+    <string name="core_experiment_code_fonts_title">Pielāgots koda fonts</string>
+    <string name="core_experiment_interface_fonts_title">Pielāgots saskarnes fonts</string>
+    <string name="core_experiment_symbol_fonts_title">Papildu simbolu fonti</string>
 </resources>

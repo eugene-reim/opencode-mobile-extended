@@ -2,6 +2,9 @@ package ai.opencode.feature.transcript.markdown.ui
 
 import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.OpenCodeFonts
+import ai.opencode.core.ui.fonts.currentCodeFamily
+import ai.opencode.core.ui.fonts.currentInterfaceFamily
+import androidx.compose.ui.text.font.FontFamily
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
@@ -33,9 +36,11 @@ import androidx.compose.ui.unit.sp
 class MarkdownStyle(
     val tuning: TranscriptLayoutTuning,
     val colors: OpenCodeColors,
+    val codeFamily: FontFamily = OpenCodeFonts.monospace,
+    val interfaceFamily: FontFamily = OpenCodeFonts.system,
 ) {
     private fun textStyle(size: Float, lineHeight: Float, weight: FontWeight = FontWeight.Normal) = TextStyle(
-        fontFamily = OpenCodeFonts.system,
+        fontFamily = interfaceFamily,
         fontWeight = weight,
         fontSize = size.sp,
         lineHeight = lineHeight.sp,
@@ -113,7 +118,7 @@ class MarkdownStyle(
         /** The default body size, for surfaces without a tuning snapshot (display math). */
         val bodyTextSize: TextUnit = 15.sp
 
-        fun codeTextStyle(codeLeading: Float = 3f): TextStyle = OpenCodeTextStyles.footnote.copy(
+        fun codeTextStyle(codeLeading: Float = 3f): TextStyle = OpenCodeTextStyles.default.footnote.copy(
             fontFamily = OpenCodeFonts.monospace,
             lineHeight = (18f + codeLeading).sp,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.Both),
@@ -152,4 +157,4 @@ class MarkdownStyle(
 /** The style for the current theme and tuning. */
 @Composable
 @ReadOnlyComposable
-fun currentMarkdownStyle(): MarkdownStyle = MarkdownStyle(LocalTranscriptLayoutTuning.current, OpenCodeTheme.colors)
+fun currentMarkdownStyle(): MarkdownStyle = MarkdownStyle(LocalTranscriptLayoutTuning.current, OpenCodeTheme.colors, currentCodeFamily, currentInterfaceFamily)

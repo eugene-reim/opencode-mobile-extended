@@ -12,7 +12,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.core.tuning.InternalBuild
 import ai.opencode.core.ui.AccessibilityFocusRequest
-import ai.opencode.core.ui.OpenCodeFonts
+import ai.opencode.core.ui.fonts.currentCodeFamily
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeShape
@@ -253,7 +253,7 @@ object BackgroundWorkSummary {
 internal const val PILL_GLYPH_GAP = 5f
 
 internal val countsStyle: TextStyle
-    get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum")
+    @Composable get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum")
 
 // MARK: Capsule
 
@@ -1405,7 +1405,7 @@ private fun BackgroundWorkRow(
         Spacer(Modifier.width(PILL_GLYPH_GAP.dp))
         Text(
             title,
-            style = if (isCommand) OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace) else OpenCodeTextStyles.subheadline,
+            style = if (isCommand) OpenCodeTextStyles.footnote.copy(fontFamily = currentCodeFamily) else OpenCodeTextStyles.subheadline,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).clearAndSetSemantics { },

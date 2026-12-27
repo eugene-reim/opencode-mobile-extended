@@ -456,7 +456,8 @@ fun DrawerListTitleView(
 ) {
     val layoutRTL = LocalLayoutDirection.current == LayoutDirection.Rtl
     val titleRTL = remember(text, layoutRTL) { DrawerListTitle.isRightToLeft(text, layoutRTL) }
-    val timeStyle = remember { DrawerListFonts.monospacedDigits(DrawerListFonts.font(OpenCodeTextStyles.footnote, FontWeight.Normal)) }
+    val footnote = OpenCodeTextStyles.footnote
+    val timeStyle = remember(footnote) { DrawerListFonts.monospacedDigits(DrawerListFonts.font(footnote, FontWeight.Normal)) }
     Box(modifier) {
         FadingTitle(
             text = text,

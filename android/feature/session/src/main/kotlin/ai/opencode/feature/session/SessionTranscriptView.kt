@@ -2,6 +2,8 @@
 
 package ai.opencode.feature.session
 
+import ai.opencode.core.ui.fonts.withInterfaceFont
+
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.strings.localized
 import ai.opencode.core.experiments.key
@@ -819,7 +821,7 @@ fun SyncingSessionTitle(
     isLastKnown: Boolean,
     modifier: Modifier = Modifier,
     animates: Boolean = true,
-    style: TextStyle = HeaderBlurTunables.titleFont.textStyle.copy(fontWeight = FontWeight.Bold),
+    style: TextStyle = HeaderBlurTunables.titleFont.textStyle.withInterfaceFont().copy(fontWeight = FontWeight.Bold),
 ) {
     val reducedMotion = rememberReduceMotion()
     val density = LocalDensity.current

@@ -14,6 +14,7 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.feature.media.withinNodeLimit
 import ai.opencode.feature.transcript.R
+import ai.opencode.core.ui.fonts.SymbolText
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -127,7 +128,7 @@ fun RunErrorRow(
                     size = OpenCodeIconSize.small,
                     tint = colors.secondaryText,
                 )
-                Text(lineText, style = OpenCodeTextStyles.body, color = colors.secondaryText)
+                SymbolText(lineText, style = OpenCodeTextStyles.body, color = colors.secondaryText)
             }
         } else {
             Column(

@@ -64,7 +64,7 @@ class AllExperimentsTests {
         store.finish()
         val left = setOf(
             ExperimentalFeature.backgroundCallIntent, ExperimentalFeature.shareScreenWithAgents, ExperimentalFeature.autoAcceptPermissions,
-            ExperimentalFeature.inboxSidebar,
+            ExperimentalFeature.inboxSidebar, ExperimentalFeature.codeFonts, ExperimentalFeature.interfaceFonts,
         )
         for (feature in listed) {
             assertEquals("$feature", feature !in left, shared.on(feature))
@@ -72,6 +72,8 @@ class AllExperimentsTests {
         assertFalse(ExperimentalFeature.backgroundCallIntent.joinsAll)
         assertFalse(ExperimentalFeature.shareScreenWithAgents.joinsAll)
         assertFalse(ExperimentalFeature.autoAcceptPermissions.joinsAll)
+        assertFalse(ExperimentalFeature.codeFonts.joinsAll)
+        assertFalse(ExperimentalFeature.interfaceFonts.joinsAll)
         assertEquals("Sound Effects preloads as All turns it on", listOf("sound.prepare"), log.value)
         assertTrue(shared.get(AllExperiments.key))
     }

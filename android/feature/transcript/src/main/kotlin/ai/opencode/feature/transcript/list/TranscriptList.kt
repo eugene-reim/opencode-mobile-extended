@@ -9,6 +9,8 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.fonts.currentCodeFamily
+import ai.opencode.core.ui.fonts.currentInterfaceFamily
 import ai.opencode.core.ui.drawerPanSelectionHandles
 import ai.opencode.feature.media.AgentImageViewport
 import ai.opencode.feature.media.AgentImageVisibility
@@ -422,7 +424,7 @@ private fun TranscriptListContent(
     // iOS `TranscriptListViewController+TextSelection`: one selection across a reply's rows.
     val listSelection = remember { TranscriptListSelection(scroller, builder, scope) }
     listSelection.configuration = configuration
-    listSelection.style = MarkdownStyle(layoutTuning, OpenCodeTheme.colors)
+    listSelection.style = MarkdownStyle(layoutTuning, OpenCodeTheme.colors, currentCodeFamily, currentInterfaceFamily)
     listSelection.density = density
     listSelection.linkStyle = LocalInlineLinkStyle.current
     listSelection.topPadding = with(density) { contentPadding.calculateTopPadding().toPx() }

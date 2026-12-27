@@ -104,6 +104,14 @@ internal class SharedReference<T>(
         bytes.writeEncoded(key.storage, key.id) { json.encodeToString(key.serializer, new).encodeToByteArray() }
     }
 
+    /** For file-backed selection transactions only: publish after durable persistence. Call off-main. */
+    fun commitAppStorage(value: T) = synchronized(lock) {
+        require(key.storage == SharedStorageKind.AppStorage)
+        val data = json.encodeToString(key.serializer, value).encodeToByteArray()
+        bytes.writeCommittedPreference(key.id, data)
+        state.value = value
+    }
+
     /** Drops the saved value and goes back to the default ([SharedStore.remove]). */
     fun remove() = synchronized(lock) {
         state.value = key.default
@@ -128,8 +136,25 @@ class SharedStore internal constructor(private val bytes: SharedBytes) {
         return Shared(key, ref)
     }
 
+    /** Internal opt-in for a file-selection transaction. The caller serializes its file lifecycle. */
+    internal fun <T> commitAppStorage(key: SharedKey<T>, value: T) {
+        require(key.storage == SharedStorageKind.AppStorage)
+        reference(key)
+        @Suppress("UNCHECKED_CAST")
+        val ref = synchronized(references) { references.getValue(key.storage to key.id) as SharedReference<T> }
+        ref.commitAppStorage(value)
+    }
+
     /** Waits for every pending write (backgrounding, tests). */
     fun flush() = bytes.flush()
+
+    /** Reads the committed preference after queued writes, for irreversible file cleanup. */
+    internal fun <T> isAppStoragePersisted(key: SharedKey<T>, expected: T): Boolean {
+        require(key.storage == SharedStorageKind.AppStorage)
+        val data = bytes.readCommittedPreference(key.id)
+        val saved = if (data == null) key.default else json.decodeFromString(key.serializer, data.decodeToString())
+        return saved == expected
+    }
 
     /**
      * Whether [key] has a saved value, not just its default. For one-time migrations of keys
@@ -164,6 +189,13 @@ internal interface SharedBytes {
      * file keys and skips in-memory keys entirely.
      */
     fun writeEncoded(kind: SharedStorageKind, id: String, encode: () -> ByteArray) = write(kind, id, encode())
+    fun writeCommittedPreference(id: String, data: ByteArray) {
+        write(SharedStorageKind.AppStorage, id, data)
+        if (readCommittedPreference(id)?.contentEquals(data) != true) {
+            throw java.io.IOException("Preference was not committed")
+        }
+    }
+    fun readCommittedPreference(id: String): ByteArray? = read(SharedStorageKind.AppStorage, id)
     fun flush() {}
 }
 

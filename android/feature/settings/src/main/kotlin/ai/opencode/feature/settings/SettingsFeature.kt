@@ -12,7 +12,10 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.feature.settings.whatsnew.canTryWhatsNew
 import ai.opencode.feature.settings.whatsnew.whatsNewVoiceAvailable
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.sharing.shared
+import ai.opencode.core.ui.fonts.CodeFontClient
+import ai.opencode.core.ui.fonts.InterfaceFontClient
 import ai.opencode.feature.system.notifications.PushLevel
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
@@ -35,6 +38,10 @@ sealed interface SettingsPage {
     data object Server : SettingsPage
     data object Appearance : SettingsPage
     data object Themes : SettingsPage
+    data object Fonts : SettingsPage
+    data object SymbolFonts : SettingsPage
+    data object CodeFonts : SettingsPage
+    data object InterfaceFonts : SettingsPage
     data object Language : SettingsPage
     /** Settings › Sessions: the transcript and composer preferences. */
     data object Sessions : SettingsPage
@@ -107,6 +114,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val connections: ConnectionsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
+        val symbolFonts: SymbolFontSettingsFeature.State = SymbolFontSettingsFeature.State(),
+        val codeFonts: CodeFontSettingsFeature.State? = null,
+        val interfaceFonts: InterfaceFontSettingsFeature.State? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -162,6 +172,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class Connections(val action: ConnectionsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
+        data class CodeFonts(val action: CodeFontSettingsFeature.Action) : Action
+        data class InterfaceFonts(val action: InterfaceFontSettingsFeature.Action) : Action
+        data class SymbolFonts(val action: SymbolFontSettingsFeature.Action) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
     }
@@ -193,6 +206,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
 
     private val body: Reducer<State, Action> = combine(
+        scope(
+            state = { it.symbolFonts },
+            setState = { s, c -> s.copy(symbolFonts = c) },
+            action = { (it as? Action.SymbolFonts)?.action },
+            embed = { Action.SymbolFonts(it) },
+            child = SymbolFontSettingsFeature(),
+        ),
         scope(
             state = { HomeSettingsFeature.State(server = it.server) },
             setState = { s, _ -> s },
@@ -241,7 +261,39 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         ),
     )
 
-    override fun reduce(state: State, action: Action): Reduced<State, Action> = body.reduce(state, action)
+    private val codeBody = ifLet(
+        parent = body,
+        state = { it.codeFonts },
+        setState = { s, c -> s.copy(codeFonts = c) },
+        action = { (it as? Action.CodeFonts)?.action },
+        embed = { Action.CodeFonts(it) },
+        child = CodeFontSettingsFeature(),
+    )
+
+    private val scopedBody = ifLet(
+        parent = codeBody,
+        state = { it.interfaceFonts },
+        setState = { s, c -> s.copy(interfaceFonts = c) },
+        action = { (it as? Action.InterfaceFonts)?.action },
+        embed = { Action.InterfaceFonts(it) },
+        child = InterfaceFontSettingsFeature(),
+    )
+
+    override fun reduce(state: State, action: Action): Reduced<State, Action> {
+        val reduced = scopedBody.reduce(state, action)
+        var effect = reduced.effect
+        val abandonedCode = state.codeFonts?.candidate
+        if (reduced.state.codeFonts == null && abandonedCode != null) {
+            val client = dependency(CodeFontClient)
+            effect = Effect.merge(effect, Effect.run { client.discard(abandonedCode) })
+        }
+        val abandonedInterface = state.interfaceFonts?.candidate
+        if (reduced.state.interfaceFonts == null && abandonedInterface != null) {
+            val client = dependency(InterfaceFontClient)
+            effect = Effect.merge(effect, Effect.run { client.discard(abandonedInterface) })
+        }
+        return Reduced(reduced.state, effect)
+    }
 
     private fun reduceCore(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Task -> {
@@ -289,11 +341,11 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.BackTapped ->
             if (state.path.isEmpty()) close(state) else setPath(state, state.path.dropLast(1))
         Action.ShowSettingsRoot -> Reduced(
-            state.copy(root = State.Root.settings, path = emptyList(), whatsNew = state.whatsNew.copy(isPresented = false)),
+            state.copy(root = State.Root.settings, path = emptyList(), codeFonts = null, interfaceFonts = null, whatsNew = state.whatsNew.copy(isPresented = false)),
         )
         is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
-        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice, is Action.SymbolFonts, is Action.CodeFonts, is Action.InterfaceFonts -> Reduced(state)
         is Action.Connections -> {
             val child = action.action
             val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
@@ -325,6 +377,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         var next = state.copy(path = state.path + page)
         val server = state.server
         when (page) {
+            SettingsPage.CodeFonts -> next = next.copy(codeFonts = CodeFontSettingsFeature.State())
+            SettingsPage.InterfaceFonts -> next = next.copy(interfaceFonts = InterfaceFontSettingsFeature.State())
             SettingsPage.ServerDetails ->
                 if (server != null && next.serverDetails?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverDetails = ServerDetailsFeature.State(server))
@@ -345,6 +399,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     /** Leaving a page drops what only it owned, which cancels its reads. */
     private fun setPath(state: State, path: List<SettingsPage>): Reduced<State, Action> {
         var next = state.copy(path = path)
+        if (SettingsPage.CodeFonts !in path) next = next.copy(codeFonts = null)
+        if (SettingsPage.InterfaceFonts !in path) next = next.copy(interfaceFonts = null)
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
         if (SettingsPage.Connections !in path) next = next.copy(connections = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)

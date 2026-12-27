@@ -2,6 +2,10 @@ package ai.opencode.core.ui
 
 import ai.opencode.core.R
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.Immutable
+import ai.opencode.core.ui.fonts.LocalInterfaceFont
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -53,9 +57,10 @@ object OpenCodeFonts {
 }
 
 /** The text styles under Dynamic Type names, sized to the desktop scale. */
-object OpenCodeTextStyles {
+@Immutable
+class OpenCodeTextStyleSet internal constructor(private val family: FontFamily) {
     private fun style(size: Int, lineHeight: Int, weight: FontWeight = FontWeight.Normal, tracking: Double = 0.0) = TextStyle(
-        fontFamily = OpenCodeFonts.system,
+        fontFamily = family,
         fontWeight = weight,
         fontSize = size.sp,
         lineHeight = lineHeight.sp,
@@ -92,7 +97,7 @@ object OpenCodeTextStyles {
 }
 
 /** Material 3 type roles mapped onto the text styles. */
-val OpenCodeTypography: Typography = with(OpenCodeTextStyles) {
+internal fun OpenCodeTextStyleSet.materialTypography(): Typography = with(this) {
     Typography(
         displayLarge = largeTitle,
         displayMedium = largeTitle,
@@ -111,3 +116,37 @@ val OpenCodeTypography: Typography = with(OpenCodeTextStyles) {
         labelSmall = caption2.copy(fontWeight = FontWeight.Medium),
     )
 }
+
+object OpenCodeTextStyles {
+    val default = OpenCodeTextStyleSet(OpenCodeFonts.system)
+
+    private val current: OpenCodeTextStyleSet
+        @Composable @ReadOnlyComposable get() = LocalInterfaceFont.current?.styles ?: default
+    val largeTitle: TextStyle
+        @Composable @ReadOnlyComposable get() = current.largeTitle
+    val title1: TextStyle
+        @Composable @ReadOnlyComposable get() = current.title1
+    val title2: TextStyle
+        @Composable @ReadOnlyComposable get() = current.title2
+    val title3: TextStyle
+        @Composable @ReadOnlyComposable get() = current.title3
+    val headline: TextStyle
+        @Composable @ReadOnlyComposable get() = current.headline
+    val body: TextStyle
+        @Composable @ReadOnlyComposable get() = current.body
+    val callout: TextStyle
+        @Composable @ReadOnlyComposable get() = current.callout
+    val subheadline: TextStyle
+        @Composable @ReadOnlyComposable get() = current.subheadline
+    val footnote: TextStyle
+        @Composable @ReadOnlyComposable get() = current.footnote
+    val caption1: TextStyle
+        @Composable @ReadOnlyComposable get() = current.caption1
+    val caption2: TextStyle
+        @Composable @ReadOnlyComposable get() = current.caption2
+}
+
+val OpenCodeTypography: Typography = OpenCodeTextStyles.default.materialTypography()
+
+val currentOpenCodeTypography: Typography
+    @Composable @ReadOnlyComposable get() = LocalInterfaceFont.current?.typography ?: OpenCodeTypography

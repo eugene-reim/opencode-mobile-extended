@@ -206,13 +206,13 @@ enum class HeaderBlurMode { SystemEdge, CustomBlur, Off }
 
 /** The header's title and project text styles. */
 enum class HeaderTextStyle(val textStyle: TextStyle) {
-    Headline(OpenCodeTextStyles.headline),
-    Body(OpenCodeTextStyles.body),
-    Callout(OpenCodeTextStyles.callout),
-    Subheadline(OpenCodeTextStyles.subheadline),
-    Footnote(OpenCodeTextStyles.footnote),
-    Caption(OpenCodeTextStyles.caption1),
-    Caption2(OpenCodeTextStyles.caption2),
+    Headline(OpenCodeTextStyles.default.headline),
+    Body(OpenCodeTextStyles.default.body),
+    Callout(OpenCodeTextStyles.default.callout),
+    Subheadline(OpenCodeTextStyles.default.subheadline),
+    Footnote(OpenCodeTextStyles.default.footnote),
+    Caption(OpenCodeTextStyles.default.caption1),
+    Caption2(OpenCodeTextStyles.default.caption2),
 }
 
 /** The session header's top band, wash and layout, at the shipped defaults. */

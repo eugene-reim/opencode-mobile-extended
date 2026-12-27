@@ -163,3 +163,8 @@ and `TestStore` follows TCA (drops cancelled effects' sends, `skipInFlightEffect
 `finish`, effects inherit the sender's context).
 
 Total: 554 drawer tests (Gradle), all passing.
+
+### Android-only custom interface font (experimental)
+
+Session and project row styles resolve the current window interface font.
+The default desktop-derived sizes and drawer layout remain unchanged.

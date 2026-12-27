@@ -1,5 +1,7 @@
 package ai.opencode.feature.drawer.list
 
+import ai.opencode.core.ui.fonts.withInterfaceFont
+
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionPhase
@@ -187,7 +189,7 @@ fun DrawerListSessionCell(
         emphasis == DrawerRowEmphasis.Active && DrawerTunables.unreadTone != DrawerTone.Primary -> DrawerTunables.unreadTone.color
         else -> colors.text.copy(alpha = colors.text.alpha * emphasis.opacity(row.increasedContrast, DrawerTunables.readOpacity))
     }
-    val titleStyle = DrawerListFonts.font(DrawerTunables.rowFont.font, weight)
+    val titleStyle = DrawerListFonts.font(DrawerTunables.rowFont.font.withInterfaceFont(), weight)
 
     // The dot and the ring arrive on `MotionRole.MicroIn` and leave on its exit, cross-fading under
     // Reduce Motion, for the same session; another row's arrives in place.

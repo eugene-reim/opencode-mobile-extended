@@ -1,5 +1,7 @@
 package ai.opencode.feature.drawer.list
 
+import ai.opencode.core.ui.fonts.withInterfaceFont
+
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionRole
@@ -60,7 +62,7 @@ internal fun ArchivedEntryRow(count: Int, regularList: Boolean, onClick: () -> U
     val colors = OpenCodeTheme.colors
     val start = if (regularList) DrawerMetrics.textInset else InboxSidebarMetrics.edge
     val end = if (regularList) DrawerMetrics.trailingInset else InboxSidebarMetrics.edge
-    val font = if (regularList) DrawerTunables.rowFont.font else OpenCodeTextStyles.body
+    val font = if (regularList) DrawerTunables.rowFont.font.withInterfaceFont() else OpenCodeTextStyles.body
     Row(
         Modifier
             .fillMaxWidth()

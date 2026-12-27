@@ -1,5 +1,7 @@
 package ai.opencode.feature.drawer.list
 
+import ai.opencode.core.ui.fonts.withInterfaceFont
+
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeIconSize
@@ -264,7 +266,7 @@ private fun CatchUpButton(
         ) {
             RollingNumber(
                 value = count,
-                style = DrawerListFonts.monospacedDigits(DrawerTunables.countFont.font),
+                style = DrawerListFonts.monospacedDigits(DrawerTunables.countFont.font.withInterfaceFont()),
                 color = OpenCodeTheme.colors.secondaryText,
                 alignment = RollingNumberAlignment.End,
             )
@@ -473,7 +475,7 @@ fun DrawerListShowAllRow(project: OpenCodeProject, onClick: () -> Unit, modifier
     ) {
         Text(
             stringResource(R.string.drawer_show_all),
-            style = DrawerTunables.rowFont.font,
+            style = DrawerTunables.rowFont.font.withInterfaceFont(),
             color = colors.secondaryText,
             modifier = Modifier.weight(1f),
         )

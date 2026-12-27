@@ -93,10 +93,10 @@ fun SessionMentionText(text: String, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     val targets = LocalSessionLinks.current.targets
     val listener = rememberLinkListener()
-    val presented = remember(text, targets, colors, density) {
+    val presented = remember(text, targets, colors, style.codeFamily, style.interfaceFamily, density) {
         MarkdownPresentation.present(
             SessionLink.marked(text) ?: InlineText.plain(text),
-            PresentationOptions(foreground = colors.text, textSize = OpenCodeTextStyles.body.fontSize, tonesBody = false),
+            PresentationOptions(foreground = colors.text, textSize = OpenCodeTextStyles.default.body.fontSize, tonesBody = false),
             style, targets, density, listener, siteIcon = null,
         )
     }

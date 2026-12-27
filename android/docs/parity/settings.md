@@ -303,3 +303,39 @@ left to that module's port ("skipped"); "dropped" tests can't exist on Android.
 Production bugs the ported tests found: none (every ported test passed against the existing port).
 
 Total: 101 settings tests, all passing. Robolectric (test-only, `isIncludeAndroidResources`) runs only `WhatsNewDotSymbolTests`.
+
+### Android-only additional symbol fonts
+
+Appearance > Fonts > Additional Symbol Font is gated by the off-by-default
+Additional Symbol Fonts experiment.
+The reducer owns import, selection, removal and recovery; the page uses the platform document
+picker and displays a live sample. The imported face is accepted only when it owns a PUA glyph.
+Changes in another window refresh the preview. Ordinary interface and monospace fonts remain unchanged.
+
+The symbol detail page uses the shared settings scaffold and a centered 720 dp
+content cap. Its row in Fonts shows the imported filename; the preview uses
+Inter and the active code family. Disclosure and import errors expose accessibility semantics.
+
+### Android-only custom code font (experimental)
+
+The independent Code Font page provides SAF import, staged preview, Save,
+Cancel and reset to OpenMono. Additional Symbol Fonts retains its existing
+selection and options.
+
+### Android-only custom interface font (experimental)
+
+The independent Interface Font detail page stages a SAF import, previews the
+candidate and commits only on explicit Save. Settings navigation and recovery
+controls use bundled Inter; code and symbol selections are unaffected.
+
+### Unified font navigation
+
+Appearance contains one Fonts entry after Theme whenever any of the three font
+experiments is enabled. It pushes a dedicated settings page using the existing
+shared-axis navigation stack and return-focus mechanism, with the shared scaffold
+and 720 dp content cap. Each enabled role displays its own saved selection or
+default and pushes its existing detail page. Each role remains independently
+gated; disabling all three hides the entry. Storage, previews, validation,
+recovery, symbol options and experiment switches retain their existing behavior.
+The Fonts title reuses the existing localized resource; the symbol detail title
+uses the existing Additional Symbol Font resource. No new strings or dependencies.

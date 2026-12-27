@@ -72,4 +72,7 @@
     <string name="core_this_device_name_tablet">planšetė</string>
     <string name="core_this_device_casual_name_phone">telefonas</string>
     <string name="core_this_device_casual_name_tablet">planšetė</string>
+    <string name="core_experiment_code_fonts_title">Pasirinktinis kodo šriftas</string>
+    <string name="core_experiment_interface_fonts_title">Pasirinktinis sąsajos šriftas</string>
+    <string name="core_experiment_symbol_fonts_title">Papildomi simbolių šriftai</string>
 </resources>

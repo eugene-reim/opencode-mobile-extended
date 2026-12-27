@@ -183,3 +183,9 @@ their synchronous parts run immediately), caller context, dropped sends from can
 action's synchronous `Effect.send`s before other effect output (TCA's order). It still reduces
 received actions when asked rather than as they arrive (TCA reduces them on arrival); a few tests
 call `skipReceivedActions()`/`settle()` before moving a clock or opening a gate for that reason.
+
+### Android-only custom interface font (experimental)
+
+Session title and composer styles resolve the window interface font. The
+Robolectric composer identity test uses simulated Reduce Motion to isolate
+navigation identity from continuous activity animation.

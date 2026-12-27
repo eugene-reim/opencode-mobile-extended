@@ -96,3 +96,17 @@ routes for a given roster, and `AppWideWork` follows the store, not the window, 
 has its own store, so live behaviour is unchanged). No behaviour bugs found.
 
 Total: 158 `:app` tests (`./gradlew :app:testDebugUnitTest`), all passing.
+
+### Android-only additional symbol fonts
+
+The app root observes the experimental symbol-font preference and selected file. A cancellable
+reducer effect resolves the validated private font and supplies the renderer to content without
+changing theme typography. A disabled experiment or failed load supplies no renderer.
+
+Process startup also prunes orphaned symbol-font files only after the saved selection is confirmed.
+
+### Android-only custom interface font (experimental)
+
+The app reducer loads an independent interface face per window and rejects
+obsolete load results. The active face provides Material and explicit text
+styles through composition locals; the Settings recovery surface uses defaults.

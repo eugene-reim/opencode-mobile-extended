@@ -70,4 +70,7 @@
     <string name="core_this_device_name_tablet">ටැබ්ලටය</string>
     <string name="core_this_device_casual_name_phone">දුරකථනය</string>
     <string name="core_this_device_casual_name_tablet">ටැබ්ලටය</string>
+    <string name="core_experiment_code_fonts_title">අභිරුචි කේත අකුරු රටාව</string>
+    <string name="core_experiment_interface_fonts_title">අභිරුචි අතුරුමුහුණත් අකුරු රටාව</string>
+    <string name="core_experiment_symbol_fonts_title">අමතර සංකේත අකුරු රටා</string>
 </resources>

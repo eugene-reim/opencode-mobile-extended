@@ -69,4 +69,7 @@
     <string name="core_this_device_name_tablet">ថេប្លេត</string>
     <string name="core_this_device_casual_name_phone">ទូរសព្ទ</string>
     <string name="core_this_device_casual_name_tablet">ថេប្លេត</string>
+    <string name="core_experiment_code_fonts_title">ពុម្ពអក្សរកូដផ្ទាល់ខ្លួន</string>
+    <string name="core_experiment_interface_fonts_title">ពុម្ពអក្សរចំណុចប្រទាក់ផ្ទាល់ខ្លួន</string>
+    <string name="core_experiment_symbol_fonts_title">ពុម្ពអក្សរនិមិត្តសញ្ញាបន្ថែម</string>
 </resources>

@@ -23,6 +23,7 @@ import ai.opencode.feature.transcript.markdown.ui.QuoteTextHandler
 import ai.opencode.feature.transcript.markdown.ui.SessionLinkContext
 import ai.opencode.server.model.OpenCodeCompaction
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,7 +99,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             if (item.id.startsWith(TranscriptTimeStamps.PREFIX)) {
                 TranscriptTimeStamp(item.text)
             } else {
-                Text(item.text, Modifier.fillMaxWidth(), style = OpenCodeTextStyles.footnote, color = colors.tertiaryText, textAlign = TextAlign.Center)
+                SymbolText(item.text, Modifier.fillMaxWidth(), style = OpenCodeTextStyles.footnote.copy(textAlign = TextAlign.Center), color = colors.tertiaryText)
             }
 
         is OpenCodeTranscriptItem.AssistantMarkdown -> {
@@ -124,7 +125,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             ModelSwitchRule(ModelSwitchLabel(item.model, item.previous, item.name), item.model.providerID)
 
         is OpenCodeTranscriptItem.Notice ->
-            Text(
+            SymbolText(
                 item.text,
                 Modifier.fillMaxWidth(),
                 style = OpenCodeTextStyles.footnote,

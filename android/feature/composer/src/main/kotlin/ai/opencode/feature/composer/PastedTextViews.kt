@@ -6,7 +6,7 @@ import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticEffect
-import ai.opencode.core.ui.OpenCodeFonts
+import ai.opencode.core.ui.fonts.currentCodeFamily
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeRadius
@@ -154,7 +154,7 @@ fun PastedTextCard(
             for (line in summary.preview) {
                 Text(
                     line,
-                    style = OpenCodeTextStyles.caption2.copy(fontFamily = OpenCodeFonts.monospace),
+                    style = OpenCodeTextStyles.caption2.copy(fontFamily = currentCodeFamily),
                     color = OpenCodeTheme.colors.secondaryText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -282,7 +282,7 @@ private class PastedTextDocument(val lines: List<String>, val chunks: List<Strin
 
 @Composable
 private fun NumberedTextContent(document: PastedTextDocument, wrapsLines: Boolean) {
-    val codeStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
+    val codeStyle = OpenCodeTextStyles.footnote.copy(fontFamily = currentCodeFamily, textDirection = TextDirection.Ltr)
     val numberWidth = (document.lines.size.toString().length * 8 + 8).dp
     val horizontal = rememberScrollState()
     val list = rememberLazyListState()
@@ -321,7 +321,7 @@ private fun NumberedTextContent(document: PastedTextDocument, wrapsLines: Boolea
 
 @Composable
 private fun PlainTextContent(document: PastedTextDocument) {
-    val codeStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
+    val codeStyle = OpenCodeTextStyles.footnote.copy(fontFamily = currentCodeFamily)
     val list = rememberLazyListState()
     SelectionContainer {
         LazyColumn(

@@ -92,7 +92,7 @@ fun OpenCodeTheme(
             colorScheme = colorScheme,
             motionScheme = motionScheme,
             shapes = OpenCodeShapes,
-            typography = OpenCodeTypography,
+            typography = currentOpenCodeTypography,
             content = content,
         )
     }

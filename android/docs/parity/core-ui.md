@@ -415,3 +415,43 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `xmark` | `close` | `ms_close` | `SFSymbol.Xmark` | AttachmentCameraView, BrowserView, DrawerSearchPill, OnboardingPlaygroundControls, RequestDockView, RequestReviewView, ServerTitleView, ShareView, ShellOutputView, SinceYouLeft, TranscriptImageViewer, TuningPanelView, VoiceView |
 | `xmark.circle` | `cancel` | `ms_cancel` | `SFSymbol.XmarkCircle` | LinkPreviewViews, TuningPanelView |
 | `xmark.circle.fill` | `cancel` (fill) | `ms_cancel_fill` | `SFSymbol.XmarkCircleFill` | ModelListContent, SessionView+Attachments, SharedLocation, ShellOutputView, TranscriptEntryView |
+
+### Android-only additional symbol fonts
+
+The storage layer imports one TTF/OTF into private no-backup storage, validates bounded SFNT
+tables and Android font loading before atomic publication, and identifies it by SHA-256.
+Selection and rendering options use shared keys; missing or corrupt restored files resolve to no
+custom font. A process-wide transaction serializes imports, loads and cleanup across windows.
+Cleanup retains all files until the selected preference is confirmed committed by DataStore,
+including on cancellation, and retries on process startup.
+
+The Android symbol renderer decorates only supported Private Use Area code points with extra
+Compose spans, keeping source text, selection offsets and existing annotations unchanged.
+Inter and OpenMono still render ordinary text through their original families. On a background
+dispatcher, bounded SFNT cmap ranges identify candidates and native shaping confirms glyph
+ownership by source identifier and collection index. Unsupported cmaps use a native scan.
+Fonts without owned PUA glyphs are rejected. Proportional mono fitting uses native glyph advances
+and bounded per-font caches; a weak reference allows windows and Settings to share the renderer. The renderer is
+provided to transcript surfaces by the app root, using an in-memory renderer loaded by a
+cancellable reducer effect. Disabled or unavailable fonts retain the original text rendering.
+
+Settings exposes the imported symbol font through an Android-only experimental Appearance page,
+with a system document picker, preview, removal and optional conflict/monospace controls.
+The preview uses the production renderer with both original font families.
+
+Repeated symbols reuse a bounded per-decoration span cache, invalidated on effective style
+changes. The cache retains no transcript text between updates.
+
+### Android-only custom code font (experimental)
+
+The downstream code role uses an independent file-backed Compose family, validated
+static monospace import, and window-scoped presentation. Symbol rendering can
+resolve the custom primary face's PUA ownership and cell advance. Bundled
+families remain the defaults.
+
+### Android-only custom interface font (experimental)
+
+The independent interface role supplies window-scoped immutable file-backed
+Compose typography. Static regular upright fonts with printable ASCII are
+validated before activation; missing glyphs use system fallback. Code cell
+fitting remains independent.

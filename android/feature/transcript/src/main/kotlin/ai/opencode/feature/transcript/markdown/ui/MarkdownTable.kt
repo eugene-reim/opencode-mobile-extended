@@ -68,8 +68,8 @@ fun MarkdownTable(
     )
     val shownHeader = header.map { checkedFileLinks(it) }
     val shownRows = rows.map { row -> row.map { checkedFileLinks(it) } }
-    val presentedHeader = remember(shownHeader, targets, colors, density) { shownHeader.map { present(it, true) } }
-    val presentedRows = remember(shownRows, targets, colors, density) { shownRows.map { row -> row.map { present(it, false) } } }
+    val presentedHeader = remember(shownHeader, targets, colors, style.codeFamily, style.interfaceFamily, density) { shownHeader.map { present(it, true) } }
+    val presentedRows = remember(shownRows, targets, colors, style.codeFamily, style.interfaceFamily, density) { shownRows.map { row -> row.map { present(it, false) } } }
     val cellDirections = remember(shownHeader, shownRows) {
         (listOf(shownHeader) + shownRows).map { row -> row.map { it.proseDirection() } }
     }

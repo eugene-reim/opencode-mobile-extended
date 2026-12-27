@@ -71,4 +71,7 @@
     <string name="core_this_device_name_tablet">таблет</string>
     <string name="core_this_device_casual_name_phone">телефон</string>
     <string name="core_this_device_casual_name_tablet">таблет</string>
+    <string name="core_experiment_code_fonts_title">Прилагођени фонт кода</string>
+    <string name="core_experiment_interface_fonts_title">Прилагођени фонт интерфејса</string>
+    <string name="core_experiment_symbol_fonts_title">Додатни фонтови за симболе</string>
 </resources>

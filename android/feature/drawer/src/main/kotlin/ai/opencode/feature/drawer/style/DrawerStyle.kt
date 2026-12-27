@@ -7,6 +7,7 @@ import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.fonts.withInterfaceFont
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.drawer.R
@@ -90,19 +91,19 @@ enum class DrawerTextStyle {
     /** The style at its own weight. */
     val font: TextStyle
         get() = when (this) {
-            Title -> OpenCodeTextStyles.title1
-            Title2 -> OpenCodeTextStyles.title2
-            Title3 -> OpenCodeTextStyles.title3
-            Headline -> OpenCodeTextStyles.headline
-            Body -> OpenCodeTextStyles.body
-            Callout -> OpenCodeTextStyles.callout
-            Subheadline -> OpenCodeTextStyles.subheadline
-            Footnote -> OpenCodeTextStyles.footnote
+            Title -> OpenCodeTextStyles.default.title1
+            Title2 -> OpenCodeTextStyles.default.title2
+            Title3 -> OpenCodeTextStyles.default.title3
+            Headline -> OpenCodeTextStyles.default.headline
+            Body -> OpenCodeTextStyles.default.body
+            Callout -> OpenCodeTextStyles.default.callout
+            Subheadline -> OpenCodeTextStyles.default.subheadline
+            Footnote -> OpenCodeTextStyles.default.footnote
         }
 
     /** A heading at this size: Headline is already semibold. */
     val heading: TextStyle
-        get() = if (this == Headline) OpenCodeTextStyles.headline else font.copy(fontWeight = FontWeight.SemiBold)
+        get() = if (this == Headline) OpenCodeTextStyles.default.headline else font.copy(fontWeight = FontWeight.SemiBold)
 }
 
 /**
@@ -382,7 +383,7 @@ fun DrawerSectionTitle(title: String, modifier: Modifier = Modifier) {
     if (case == DrawerHeaderCase.SmallCaps) font = font.copy(fontFeatureSettings = "smcp")
     Text(
         text = if (case == DrawerHeaderCase.Uppercase) title.uppercase() else title,
-        style = font,
+        style = font.withInterfaceFont(),
         color = DrawerTunables.sectionTone.color,
         maxLines = 1,
         modifier = modifier.semantics { heading() },
@@ -420,7 +421,7 @@ fun DrawerShortcutLabel(
                 tint = OpenCodeTheme.colors.signal,
             )
         }
-        ProvideTextStyle(DrawerTunables.rowFont.font) {
+        ProvideTextStyle(DrawerTunables.rowFont.font.withInterfaceFont()) {
             title()
             Spacer(Modifier.weight(1f).widthIn(min = 4.dp))
             Box(Modifier.widthIn(min = 18.dp), contentAlignment = Alignment.Center) { accessory() }
@@ -495,7 +496,7 @@ fun DrawerEmptyPinDropZone(
     val colors = OpenCodeTheme.colors
     val accent = colors.accent
     val primary = colors.text
-    val rowFont = DrawerTunables.rowFont.font
+    val rowFont = DrawerTunables.rowFont.font.withInterfaceFont()
     val dropToPin = stringResource(R.string.drawer_drop_to_pin)
     Column(
         modifier

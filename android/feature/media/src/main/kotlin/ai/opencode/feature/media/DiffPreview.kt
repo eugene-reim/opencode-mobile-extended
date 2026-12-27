@@ -1,13 +1,13 @@
 package ai.opencode.feature.media
 
-import ai.opencode.core.ui.OpenCodeFonts
+import ai.opencode.core.ui.fonts.SymbolText
+import ai.opencode.core.ui.fonts.currentCodeFamily
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -40,9 +40,9 @@ fun DiffPreview(lines: List<DiffPreviewLines.Line>, modifier: Modifier = Modifie
                     DiffPreviewLines.Kind.Removed -> stringResource(R.string.media_diff_removed_description, body)
                     DiffPreviewLines.Kind.Context, DiffPreviewLines.Kind.Hunk -> body
                 }
-                Text(
+                SymbolText(
                     line.text.ifEmpty { " " },
-                    style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr),
+                    style = OpenCodeTextStyles.footnote.copy(fontFamily = currentCodeFamily, textDirection = TextDirection.Ltr),
                     color = foreground,
                     maxLines = if (wraps) Int.MAX_VALUE else 1,
                     overflow = TextOverflow.Ellipsis,

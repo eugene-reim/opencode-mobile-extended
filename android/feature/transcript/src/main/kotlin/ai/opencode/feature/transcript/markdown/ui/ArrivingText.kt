@@ -6,6 +6,9 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.feature.transcript.selection.LocalTranscriptReplySelection
 import ai.opencode.feature.transcript.selection.TranscriptSelectionLeafKey
 import ai.opencode.feature.transcript.selection.transcriptSelectionAnchor
+import ai.opencode.core.ui.fonts.rememberSymbolText
+import ai.opencode.core.ui.fonts.withCodeFont
+import ai.opencode.core.ui.fonts.withInterfaceFont
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
@@ -140,6 +143,8 @@ internal fun ArrivingText(
     // Web, pairing and session links hold to media's link menu; file links stay this text's own
     // (tap opens the viewer).
     val linkMenu = remember { LinkMenuHandler { action, url -> MarkdownLinkActions.perform(action, url, send) } }
+    val effectiveStyle = style.withCodeFont().withInterfaceFont()
+    val displayedText = rememberSymbolText(presented.text, effectiveStyle)
     val menuText = remember(presented.text) { linkMenuText(presented.text) }
     // A paragraph with menu links has one TalkBack node for the links' actions and Quote, the link
     // menu's (an action on the Text too makes TalkBack stop there, short of the links').
@@ -174,8 +179,8 @@ internal fun ArrivingText(
         // minimum target; the gesture below keeps touches that miss the glyphs from them.
         CompositionLocalProvider(LocalViewConfiguration provides touchTargets) {
             Text(
-                text = presented.text,
-                style = style,
+                text = displayedText,
+                style = effectiveStyle,
                 color = color,
                 softWrap = softWrap,
                 overflow = overflow,

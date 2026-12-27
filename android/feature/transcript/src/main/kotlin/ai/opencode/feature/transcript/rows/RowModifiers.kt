@@ -51,10 +51,10 @@ import kotlin.math.roundToInt
 /** iOS `TranscriptMetrics` fonts (`codeFont`, `toolFont`, `metaFont`). */
 object TranscriptFonts {
     /** Markdown code blocks and request commands: one mono family, sized to sit beside 17 pt body text. */
-    val codeFont: TextStyle = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
+    val codeFont: TextStyle = OpenCodeTextStyles.default.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
 
     /** Denser tool commands, arguments, and output (the desktop app's 13 pt). */
-    val toolFont: TextStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
+    val toolFont: TextStyle = OpenCodeTextStyles.default.footnote.copy(fontFamily = OpenCodeFonts.monospace)
 
     /** Used N, answered question rows, and Working (`metaSize`; 17 pt body by default). */
     @Composable

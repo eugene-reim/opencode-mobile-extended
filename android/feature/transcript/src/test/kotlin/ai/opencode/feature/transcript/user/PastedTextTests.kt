@@ -98,8 +98,8 @@ class PastedTextTests {
     @Test
     fun closedLinesStillFold() {
         // At density 1 and the bubble's own line height, less one line for trimmed leading.
-        val body = UserBubbleFold.Metrics(OpenCodeTextStyles.body.lineHeight.value, UserBubbleFold.lineSpacing)
-        val closed = (UserBubbleFold.closedLines - 1) * UserBubbleTextStyle.lineHeight.value
+        val body = UserBubbleFold.Metrics(OpenCodeTextStyles.default.body.lineHeight.value, UserBubbleFold.lineSpacing)
+        val closed = (UserBubbleFold.closedLines - 1) * DefaultUserBubbleTextStyle.lineHeight.value
         assertTrue(UserBubbleFold.folds(closed, body))
         assertTrue(closed > body.folded)
         assertTrue(UserBubbleFold.closedLines < 20)

@@ -78,7 +78,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import ai.opencode.core.ui.OpenCodeFonts
+import ai.opencode.core.ui.fonts.currentCodeFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -224,7 +224,7 @@ private fun Toolbar(state: ShellOutputFeature.State, onClose: () -> Unit, send: 
         Spacer(Modifier.width(48.dp))
         Text(
             state.shell.title,
-            style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold, fontFamily = OpenCodeFonts.monospace),
+            style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold, fontFamily = currentCodeFamily),
             color = OpenCodeTheme.colors.text,
             maxLines = 1,
             overflow = TextOverflow.MiddleEllipsis,
@@ -431,7 +431,7 @@ private fun ShellOutputTextView(text: String, startCursor: Int, isFollowing: Boo
             else listState.animateScrollToItem(lines.size - 1, Int.MAX_VALUE / 2)
         }
     }
-    val style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, fontSize = 13.sp, color = OpenCodeTheme.colors.text, textDirection = TextDirection.Ltr)
+    val style = OpenCodeTextStyles.footnote.copy(fontFamily = currentCodeFamily, fontSize = 13.sp, color = OpenCodeTheme.colors.text, textDirection = TextDirection.Ltr)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     SelectionContainer {
         LazyColumn(

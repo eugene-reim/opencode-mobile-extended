@@ -87,14 +87,14 @@ import androidx.compose.ui.unit.dp
 /** Settings' type: the app's desktop-derived scale (this branch), not Material's default Roboto list sizes. */
 object SettingsText {
     /** Desktop list item: medium weight (`list.css` 530) at phone size. */
-    val title: TextStyle = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.Medium)
-    val summary: TextStyle = OpenCodeTextStyles.footnote
-    val header: TextStyle = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
+    val title: TextStyle = OpenCodeTextStyles.default.callout.copy(fontWeight = FontWeight.Medium)
+    val summary: TextStyle = OpenCodeTextStyles.default.footnote
+    val header: TextStyle = OpenCodeTextStyles.default.subheadline.copy(fontWeight = FontWeight.Medium)
 
     /** The app's (Inter) scale, with a larger headline for the Settings top app bar's large title. */
     val typography: Typography = OpenCodeTypography.copy(
-        headlineMedium = OpenCodeTextStyles.title1,
-        headlineLarge = OpenCodeTextStyles.largeTitle,
+        headlineMedium = OpenCodeTextStyles.default.title1,
+        headlineLarge = OpenCodeTextStyles.default.largeTitle,
     )
 }
 

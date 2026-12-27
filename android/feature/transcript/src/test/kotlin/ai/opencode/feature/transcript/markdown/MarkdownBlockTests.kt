@@ -524,7 +524,7 @@ class MarkdownBlockTests {
         val paragraph = OpenCodeMarkdownBlock.blocks("مسیر `HOME=/root` است").single().kind as Kind.Paragraph
         val presented = MarkdownPresentation.present(
             paragraph.text,
-            PresentationOptions(foreground = Color.Black, textSize = OpenCodeTextStyles.body.fontSize),
+            PresentationOptions(foreground = Color.Black, textSize = OpenCodeTextStyles.default.body.fontSize),
             markdownStyle(standardColors),
             targets = emptyMap(),
             density = Density(1f),
@@ -547,7 +547,7 @@ class MarkdownBlockTests {
         val forced = OpenCodeMarkdownBlock.blocks("See `https://example.com/a` ok").single().kind as Kind.Paragraph
         val forcedPresented = MarkdownPresentation.present(
             forced.text,
-            PresentationOptions(foreground = Color.Black, textSize = OpenCodeTextStyles.body.fontSize, isRtl = true),
+            PresentationOptions(foreground = Color.Black, textSize = OpenCodeTextStyles.default.body.fontSize, isRtl = true),
             markdownStyle(standardColors),
             targets = emptyMap(),
             density = Density(1f),
@@ -560,7 +560,7 @@ class MarkdownBlockTests {
         val splitCode = OpenCodeMarkdownBlock.blocks("لینک `curl https://example.com/a` است").single().kind as Kind.Paragraph
         val splitPresented = MarkdownPresentation.present(
             splitCode.text,
-            PresentationOptions(foreground = Color.Black, textSize = OpenCodeTextStyles.body.fontSize),
+            PresentationOptions(foreground = Color.Black, textSize = OpenCodeTextStyles.default.body.fontSize),
             markdownStyle(standardColors),
             targets = emptyMap(),
             density = Density(1f),
@@ -622,7 +622,7 @@ class MarkdownBlockTests {
             val inline = (OpenCodeMarkdownBlock.blocks(markdown).single().kind as Kind.Paragraph).text
             val presented = MarkdownPresentation.present(
                 inline,
-                PresentationOptions(Color.Black, OpenCodeTextStyles.body.fontSize, linkStyle = InlineLinkStyle.Address),
+                PresentationOptions(Color.Black, OpenCodeTextStyles.default.body.fontSize, linkStyle = InlineLinkStyle.Address),
                 markdownStyle(standardColors),
                 targets = emptyMap(),
                 density = Density(1f),
@@ -695,7 +695,7 @@ class MarkdownBlockTests {
         // In prose, inline code is `.subheadline` monospaced.
         val paragraphCode = codeSpans(present(heading.text, style))
         assertEquals(listOf(OpenCodeFonts.monospace), paragraphCode.map { it.style.fontFamily })
-        assertEquals(listOf(OpenCodeTextStyles.subheadline.fontSize), paragraphCode.map { it.style.fontSize })
+        assertEquals(listOf(OpenCodeTextStyles.default.subheadline.fontSize), paragraphCode.map { it.style.fontSize })
         assertTrue(paragraphCode.all { it.style.fontWeight == null })
 
         // In a heading it takes the heading's size, monospaced and semibold. Headings are the
@@ -818,7 +818,7 @@ class MarkdownBlockTests {
         assertEquals(14.sp, tuned.listNumberStyle.fontSize)
         assertEquals("tnum", tuned.listNumberStyle.fontFeatureSettings)
         // Code is `.footnote` mono on Android (the desktop's 13 px), so zero leading is footnote's line.
-        assertEquals(OpenCodeTextStyles.footnote.lineHeight, MarkdownStyle.codeTextStyle(tuned.tuning.codeLeading).lineHeight)
+        assertEquals(OpenCodeTextStyles.default.footnote.lineHeight, MarkdownStyle.codeTextStyle(tuned.tuning.codeLeading).lineHeight)
     }
 
     @Test fun quotesAndTablesKeepMainColourPolicyAcrossContrastModes() {

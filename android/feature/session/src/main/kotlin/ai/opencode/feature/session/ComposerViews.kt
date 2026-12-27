@@ -107,7 +107,7 @@ enum class ComposerTextStyle(val rawValue: String) {
     footnote("footnote"), subheadline("subheadline"), callout("callout"), body("body"), headline("headline");
 
     val textStyle: TextStyle
-        get() = when (this) {
+        @Composable get() = when (this) {
             footnote -> OpenCodeTextStyles.footnote
             subheadline -> OpenCodeTextStyles.subheadline
             callout -> OpenCodeTextStyles.callout

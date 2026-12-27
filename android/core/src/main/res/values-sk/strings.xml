@@ -72,4 +72,7 @@
     <string name="core_this_device_name_tablet">tablet</string>
     <string name="core_this_device_casual_name_phone">telefón</string>
     <string name="core_this_device_casual_name_tablet">tablet</string>
+    <string name="core_experiment_code_fonts_title">Vlastné písmo kódu</string>
+    <string name="core_experiment_interface_fonts_title">Vlastné písmo rozhrania</string>
+    <string name="core_experiment_symbol_fonts_title">Doplnkové písma symbolov</string>
 </resources>

@@ -3,6 +3,11 @@ package ai.opencode.feature.transcript.user
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.ProseDirection
 import ai.opencode.core.ui.toTextDirection
+import ai.opencode.core.ui.fonts.LocalSymbolFonts
+import ai.opencode.core.ui.fonts.LocalInterfaceFont
+import ai.opencode.core.ui.fonts.withInterfaceFont
+import ai.opencode.core.ui.fonts.LocalCodeFont
+import ai.opencode.core.ui.fonts.SymbolText
 import ai.opencode.feature.transcript.rows.LocalRowHeightMotion
 import ai.opencode.feature.transcript.rows.DisclosureMotion
 import androidx.compose.animation.core.Animatable
@@ -54,6 +59,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -107,7 +113,9 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.max
 
 /** The bubble's text: body with iOS's 2 pt of line spacing. */
-internal val UserBubbleTextStyle = OpenCodeTextStyles.body.copy(lineHeight = (22 + UserBubbleFold.lineSpacing).sp)
+internal val DefaultUserBubbleTextStyle = OpenCodeTextStyles.default.body.copy(lineHeight = (22 + UserBubbleFold.lineSpacing).sp)
+internal val UserBubbleTextStyle
+    @Composable get() = DefaultUserBubbleTextStyle.withInterfaceFont()
 
 /**
  * A user message's text bubble (iOS `TranscriptUserBubble`). Holding it lifts it and opens its
@@ -311,7 +319,7 @@ object UserBubbleFold {
             fun current(): Metrics {
                 val density = LocalDensity.current
                 return remember(density) {
-                    with(density) { Metrics(OpenCodeTextStyles.body.lineHeight.toPx(), lineSpacing.sp.toPx()) }
+                    with(density) { Metrics(OpenCodeTextStyles.default.body.lineHeight.toPx(), lineSpacing.sp.toPx()) }
                 }
             }
         }
@@ -467,17 +475,17 @@ private fun UserBubbleText(text: String, maxLines: Int, textDirection: TextDirec
     val overflow = if (maxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis
     val bubbleStyle = UserBubbleTextStyle.copy(textDirection = textDirection)
     if (marked == null) {
-        Text(shown, style = bubbleStyle, color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
+        SymbolText(shown, style = bubbleStyle, color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
         return
     }
     val style = currentMarkdownStyle()
     val density = LocalDensity.current
     val targets = LocalSessionLinks.current.targets
     val listener = rememberLinkListener()
-    val presented = remember(marked, targets, colors, density) {
+    val presented = remember(marked, targets, colors, style.codeFamily, style.interfaceFamily, density) {
         MarkdownPresentation.present(
             marked,
-            PresentationOptions(foreground = colors.text, textSize = OpenCodeTextStyles.body.fontSize, tonesBody = false),
+            PresentationOptions(foreground = colors.text, textSize = OpenCodeTextStyles.default.body.fontSize, tonesBody = false),
             style, targets, density, listener, siteIcon = null,
         )
     }
@@ -559,11 +567,28 @@ private fun UserBubbleSelectableText(text: String, isPending: Boolean, textDirec
     DisposableEffect(toolbar) { onDispose { toolbar.dismiss() } }
     SelectionBackHandler { end() }
 
+    val symbolFonts = LocalSymbolFonts.current
+    val density = LocalDensity.current
+    val textStyle = UserBubbleTextStyle
+    val codeFont = LocalCodeFont.current
+    val interfaceFont = LocalInterfaceFont.current
+    val transformation = remember(symbolFonts, density, textStyle, codeFont, interfaceFont) {
+        symbolFonts?.let { presentation ->
+            OutputTransformation {
+                val decorated = presentation.renderer.decorate(
+                    androidx.compose.ui.text.AnnotatedString(asCharSequence().toString()),
+                    textStyle, density, presentation.options, codeFont, interfaceFont,
+                )
+                for (span in decorated.spanStyles) addStyle(span.item, span.start, span.end)
+            }
+        }
+    }
     CompositionLocalProvider(LocalTextToolbar provides toolbar) {
         BasicTextField(
             state = state,
             readOnly = true,
-            textStyle = UserBubbleTextStyle.copy(
+            outputTransformation = transformation,
+            textStyle = textStyle.copy(
                 color = OpenCodeTheme.colors.text.copy(alpha = if (isPending) 0.6f else 1f),
                 textDirection = textDirection,
             ),
